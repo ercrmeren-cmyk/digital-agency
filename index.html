@@ -80,58 +80,125 @@
         <div class="hero__grid-lines"></div>
       </div>
       <div class="container hero__grid">
-        <div class="hero__content reveal">
-          <p class="hero__badge"><span class="hero__badge-dot" aria-hidden="true"></span><span data-i18n="hero_badge">İstanbul · Geleceğe hazır dijital üretim</span></p>
-          <p class="eyebrow" data-i18n="hero_eyebrow">Strateji · Tasarım · Yazılım · SEO · Büyüme</p>
-          <h1 class="hero__title" id="hero-title" data-i18n="hero_title">Dijitalde Markanı Zirveye Taşıyan Stüdyo</h1>
-          <p class="hero__value" data-i18n="hero_value_for_whom">Büyümek isteyen işletmeler için strateji, tasarım ve yazılımı tek ekipte birleştiriyoruz.</p>
-          <p class="hero__kicker" data-i18n="hero_kicker">Sermayeniz bir tık uzağınızda değil: doğru ekip ve planla her hedefe dokunabilirsiniz.</p>
-          <p class="hero__lead" data-i18n="hero_lead">İşinizi dijitalde büyütmek için ihtiyaç duyduğunuz SEO, GEO, reklam, web ve yazılım yetkinlikleri Ern Web Studio’da tek merkezde buluşur. Markanızın hikâyesini netleştirir, deneyimi güçlendirir ve ölçülebilir trafik ile dönüşüm planlarıyla görünürlüğünüzü yükseltiriz.</p>
-          <div class="hero__actions">
-            <a href="contact.html" class="btn btn--primary" data-i18n="cta_btn_start_project">Projene Başla</a>
+        <div class="hero__content">
+          <p class="hero__badge hero__enter" style="--enter-i: 0"><span class="hero__badge-dot" aria-hidden="true"></span><span data-i18n="hero_badge">İstanbul · Geleceğe hazır dijital üretim</span></p>
+          <p class="eyebrow hero__enter" style="--enter-i: 1" data-i18n="hero_eyebrow">Strateji · Tasarım · Yazılım · SEO · Büyüme</p>
+          <h1 class="hero__title hero__enter" style="--enter-i: 2" id="hero-title">
+            <span data-i18n="hero_title_pre">Dijitalde Markanı </span><span class="hero__title-accent" data-i18n="hero_title_accent">Zirveye</span><span data-i18n="hero_title_post"> Taşıyan Stüdyo</span>
+          </h1>
+          <div class="hero__intro hero__enter" style="--enter-i: 3">
+            <p class="hero__value" data-i18n="hero_value_for_whom">Büyümek isteyen işletmeler için strateji, tasarım ve yazılımı tek ekipte birleştiriyoruz.</p>
+            <p class="hero__kicker" data-i18n="hero_kicker">Sermayeniz bir tık uzağınızda değil: doğru ekip ve planla her hedefe dokunabilirsiniz.</p>
+            <p class="hero__lead" data-i18n="hero_lead">İşinizi dijitalde büyütmek için ihtiyaç duyduğunuz SEO, GEO, reklam, web ve yazılım yetkinlikleri Ern Web Studio’da tek merkezde buluşur. Markanızın hikâyesini netleştirir, deneyimi güçlendirir ve ölçülebilir trafik ile dönüşüm planlarıyla görünürlüğünüzü yükseltiriz.</p>
+          </div>
+          <div class="hero__actions hero__enter" style="--enter-i: 4">
+            <a href="contact.html" class="btn btn--primary btn--shine" data-i18n="cta_btn_start_project">Projene Başla</a>
             <a href="#hizmetler" class="btn btn--ghost" data-i18n="hero_cta_services">Hizmetleri Gör</a>
           </div>
         </div>
-        <div class="hero__visual reveal reveal--delay">
-          <div class="hero__canvas hero__visual-card hero__visual-stage">
-            <div class="hero__canvas-display">
+        <div class="hero__visual" id="heroParallaxRoot">
+          <div class="hero__canvas hero__visual-card hero__visual-stage" id="heroParallaxStage">
+            <div class="hero__canvas-display" id="heroCanvasDisplay">
               <div class="hero__canvas-bg" aria-hidden="true"></div>
-              <div class="hero__visual-img-wrap">
-                <img
-                  src="pic/web1.png"
-                  alt="Ern Web Studio — web development and UI design preview"
-                  class="hero__visual-img"
-                  loading="eager"
-                  fetchpriority="high"
-                  decoding="async"
-                  width="520"
-                  height="320"
-                >
+              <div class="hero__visual-img-wrap hero__build-block" style="--build-i: 0; --tilt-depth: 0.38;">
+                <div class="hero__float-tilt">
+                  <div class="hero__build-frame hero__build-frame--lg" aria-hidden="true"></div>
+                  <div class="hero__build-skeleton" aria-hidden="true">
+                    <span class="hero__build-line"></span>
+                    <span class="hero__build-line hero__build-line--mid"></span>
+                    <span class="hero__build-line hero__build-line--short"></span>
+                  </div>
+                  <div class="hero__build-content">
+                    <img
+                      src="pic/web1.png"
+                      alt="Ern Web Studio — web development and UI design preview"
+                      class="hero__visual-img"
+                      loading="eager"
+                      fetchpriority="high"
+                      decoding="async"
+                      width="520"
+                      height="320"
+                    >
+                  </div>
+                </div>
               </div>
               <div class="hero__glow" aria-hidden="true"></div>
               <div class="hero__shape hero__shape--main" aria-hidden="true"></div>
-              <div class="hero__float hero__float--1" aria-hidden="true">
-                <span class="hero__float-icon">◆</span>
-                <span class="hero__float-t" data-i18n="hero_float1_t">Dönüşüm</span>
-                <span class="hero__float-s" data-i18n="hero_float1_s">Analitik odaklı</span>
+              <div class="hero__float hero__float--1 hero__build-block" style="--build-i: 1; --tilt-depth: 1;" aria-hidden="true">
+                <div class="hero__float-tilt">
+                  <div class="hero__build-frame" aria-hidden="true"></div>
+                  <div class="hero__build-skeleton" aria-hidden="true">
+                    <span class="hero__build-line hero__build-line--icon"></span>
+                    <span class="hero__build-line"></span>
+                    <span class="hero__build-line hero__build-line--short"></span>
+                  </div>
+                  <div class="hero__build-content">
+                    <span class="hero__float-icon">◆</span>
+                    <span class="hero__float-t" data-i18n="hero_float1_t">Dönüşüm</span>
+                    <span class="hero__float-s" data-i18n="hero_float1_s">Analitik odaklı</span>
+                  </div>
+                </div>
               </div>
-              <div class="hero__float hero__float--2" aria-hidden="true">
-                <span class="hero__float-t" data-i18n="hero_float2_t">Performans</span>
-                <span class="hero__float-bar"><span class="hero__float-bar-fill"></span></span>
+              <div class="hero__float hero__float--2 hero__build-block" style="--build-i: 2; --tilt-depth: 0.48;" aria-hidden="true">
+                <div class="hero__float-tilt">
+                  <div class="hero__build-frame" aria-hidden="true"></div>
+                  <div class="hero__build-skeleton" aria-hidden="true">
+                    <span class="hero__build-line"></span>
+                    <span class="hero__build-line hero__build-line--chart"></span>
+                  </div>
+                  <div class="hero__build-content">
+                    <span class="hero__float-t" data-i18n="hero_float2_t">Performans</span>
+                    <div class="hero__float-chart" aria-hidden="true">
+                      <span class="hero__float-chart-bar" style="--bar-min: 0.38; --bar-max: 0.52; --bar-i: 0"></span>
+                      <span class="hero__float-chart-bar" style="--bar-min: 0.62; --bar-max: 0.84; --bar-i: 1"></span>
+                      <span class="hero__float-chart-bar" style="--bar-min: 0.48; --bar-max: 0.66; --bar-i: 2"></span>
+                      <span class="hero__float-chart-bar" style="--bar-min: 0.72; --bar-max: 0.92; --bar-i: 3"></span>
+                      <span class="hero__float-chart-bar" style="--bar-min: 0.55; --bar-max: 0.7; --bar-i: 4"></span>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div class="hero__float hero__float--3" aria-hidden="true">
-                <span class="hero__float-t" data-i18n="hero_float3_t">Kurumsal UI</span>
-                <span class="hero__float-s" data-i18n="hero_float3_s">Tutarlı sistem</span>
+              <div class="hero__float hero__float--3 hero__build-block" style="--build-i: 3; --tilt-depth: 0.72;" aria-hidden="true">
+                <div class="hero__float-tilt">
+                  <div class="hero__build-frame" aria-hidden="true"></div>
+                  <div class="hero__build-skeleton" aria-hidden="true">
+                    <span class="hero__build-line"></span>
+                    <span class="hero__build-line hero__build-line--short"></span>
+                  </div>
+                  <div class="hero__build-content">
+                    <span class="hero__float-t" data-i18n="hero_float3_t">Kurumsal UI</span>
+                    <span class="hero__float-s" data-i18n="hero_float3_s">Tutarlı sistem</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
           <div class="hero__visual-meta">
-            <p class="hero__trustline" data-i18n="hero_cta_trust">Hızlı dönüş · Ücretsiz ön görüşme · Taahhütsüz değerlendirme</p>
-            <p class="hero__nextstep" data-i18n="cta_micro_nextstep">Mesajınızı inceler, en geç 24 saat içinde dönüş yaparız. Spam yok, baskı yok.</p>
-            <ul class="hero__stats" data-i18n-aria="hero_stats_aria" aria-label="Öne çıkanlar">
-              <li class="hero__stat"><strong>20+</strong> <span data-i18n="hero_stat1">yıllık sektör birikimi</span></li>
-              <li class="hero__stat"><strong>220+</strong> <span data-i18n="hero_stat2">teslim edilen proje</span></li>
-              <li class="hero__stat"><strong>4.9</strong> <span data-i18n="hero_stat3">müşteri memnuniyeti</span></li>
+            <ul class="hero__trust-chips" aria-label="Güven mesajları">
+              <li class="hero__trust-chip hero__enter hero__trust-chip--pulse" style="--enter-i: 5">
+                <span class="hero__trust-chip-icon" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" width="14" height="14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9.2 1 4 9h3L3.5 15 12 6H9l.2-5Z" fill="currentColor"/></svg>
+                </span>
+                <span class="hero__trust-chip-label" data-i18n="hero_trust_chip_1">Hızlı dönüş</span>
+              </li>
+              <li class="hero__trust-chip hero__enter" style="--enter-i: 6">
+                <span class="hero__trust-chip-icon" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" width="14" height="14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.5 3.5A1.5 1.5 0 0 1 4 2h5.2L14 5.8V12a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 12V3.5Z" stroke="currentColor" stroke-width="1.3"/><path d="M9 2v4h4.5" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="hero__trust-chip-label" data-i18n="hero_trust_chip_2">Ücretsiz ön görüşme</span>
+              </li>
+              <li class="hero__trust-chip hero__enter" style="--enter-i: 7">
+                <span class="hero__trust-chip-icon" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" width="14" height="14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8.2 6.4 11.5 13 4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="hero__trust-chip-label" data-i18n="hero_trust_chip_3">Taahhütsüz değerlendirme</span>
+              </li>
+            </ul>
+            <p class="hero__nextstep hero__enter" style="--enter-i: 8" data-i18n="cta_micro_nextstep">Mesajınızı inceler, en geç 24 saat içinde dönüş yaparız. Spam yok, baskı yok.</p>
+            <ul class="hero__stats hero__enter" style="--enter-i: 9" data-i18n-aria="hero_stats_aria" aria-label="Öne çıkanlar">
+              <li class="hero__stat"><strong data-count="5" data-suffix="+">0+</strong> <span data-i18n="hero_stat1">yıllık sektör birikimi</span></li>
+              <li class="hero__stat"><strong data-count="22" data-suffix="+">0+</strong> <span data-i18n="hero_stat2">teslim edilen proje</span></li>
+              <li class="hero__stat"><strong data-count="4.9" data-decimals="1">0</strong> <span data-i18n="hero_stat3">müşteri memnuniyeti</span></li>
             </ul>
           </div>
         </div>
@@ -493,17 +560,47 @@
     <section class="section section--about" id="kurumsal" aria-labelledby="about-title">
       <div class="container about-grid">
         <div class="about__visual reveal" aria-hidden="true">
-          <div class="about__frame">
+          <div class="about__frame" id="aboutElectricCard">
+            <span class="about__electric-ring" aria-hidden="true"></span>
             <div class="about__layer about__layer--1"></div>
             <div class="about__layer about__layer--2">
-              <img
-                class="about__photo"
-                src="pic/logo1.jpeg"
-                alt=""
-                width="960"
-                height="1200"
-                decoding="async"
-              >
+              <div class="about__photo-wrap">
+                <img
+                  class="about__photo"
+                  src="pic/logo1.jpeg"
+                  alt=""
+                  width="960"
+                  height="1200"
+                  decoding="async"
+                >
+              </div>
+              <!-- Galata Tower lights — scattered on tower silhouette -->
+              <div class="about__tower-lights" aria-hidden="true">
+                <span class="about__tower-light about__tower-light--peak"></span>
+                <span class="about__tower-light about__tower-light--spire"></span>
+                <span class="about__tower-light about__tower-light--cable-1"></span>
+                <span class="about__tower-light about__tower-light--cable-2"></span>
+                <span class="about__tower-light about__tower-light--cable-3"></span>
+                <span class="about__tower-light about__tower-light--cable-4"></span>
+                <span class="about__tower-light about__tower-light--corner-tl"></span>
+                <span class="about__tower-light about__tower-light--corner-bl"></span>
+                <span class="about__tower-light about__tower-light--scatter-l"></span>
+                <span class="about__tower-light about__tower-light--scatter-r"></span>
+              </div>
+              <div class="about__electric-bolts" aria-hidden="true">
+                <svg class="about__bolt about__bolt--1" viewBox="0 0 24 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 1 6 14h4L4 35l16-20h-6l4-14Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+                </svg>
+                <svg class="about__bolt about__bolt--2" viewBox="0 0 24 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 2 7 13h3.5L5 34l14-18H14l2-14Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+                </svg>
+                <svg class="about__bolt about__bolt--3" viewBox="0 0 24 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M11 1 5 15h4L3 35l18-21h-5l5-13Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                </svg>
+                <svg class="about__bolt about__bolt--4" viewBox="0 0 24 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M13 0 8 12h3L6 33l13-17h-4l8-16Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+                </svg>
+              </div>
             </div>
           </div>
         </div>
@@ -552,35 +649,61 @@
           <h2 class="section__title" id="process-title" data-i18n="process_title">Bizimle iletişime geçtiğinizde sizi ne bekliyor?</h2>
           <p class="section__desc" data-i18n="process_desc">Belirsizliği azaltan, sade ve uygulanabilir bir akışla ilerliyoruz.</p>
         </header>
-        <div class="why-grid">
-          <article class="why-card reveal">
-            <div class="why-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 48 48" fill="none"><path d="M24 4L6 14v20l18 10 18-10V14L24 4z" stroke="currentColor" stroke-width="2"/><path d="M18 24l6 6 12-12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            </div>
-            <h3 class="why-card__title" data-i18n="process_s1_t">1) Siz bize ulaşırsınız</h3>
-            <p class="why-card__text" data-i18n="process_s1_x">Hedefinizi ve önceliklerinizi kısa bir form ya da görüşmeyle dinleriz.</p>
-          </article>
-          <article class="why-card reveal">
-            <div class="why-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 48 48" fill="none"><path d="M8 40V18l16-10 16 10v22" stroke="currentColor" stroke-width="2"/><path d="M20 40V26h8v14" stroke="currentColor" stroke-width="2"/></svg>
-            </div>
-            <h3 class="why-card__title" data-i18n="process_s2_t">2) İhtiyacı analiz ederiz</h3>
-            <p class="why-card__text" data-i18n="process_s2_x">Mevcut durumunuzu değerlendirir, öncelikli fırsatları netleştiririz.</p>
-          </article>
-          <article class="why-card reveal">
-            <div class="why-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 48 48" fill="none"><path d="M8 36h32M12 28l8-8 8 6 8-10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            </div>
-            <h3 class="why-card__title" data-i18n="process_s3_t">3) Çözümü öneririz</h3>
-            <p class="why-card__text" data-i18n="process_s3_x">Bütçe ve hedefinize uygun yol haritasını açık kapsamla paylaşırız.</p>
-          </article>
-          <article class="why-card reveal">
-            <div class="why-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="26" r="16" stroke="currentColor" stroke-width="2"/><path d="M24 18v10l6 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            </div>
-            <h3 class="why-card__title" data-i18n="process_s4_t">4) Uygular ve teslim ederiz</h3>
-            <p class="why-card__text" data-i18n="process_s4_x">Onay adımlarıyla ilerler, çıktıları canlıya alır ve iyileştirmeyi sürdürürüz.</p>
-          </article>
+        <div class="process-timeline" id="processTimeline" data-i18n-aria="process_timeline_aria" aria-label="Çalışma süreci adımları">
+          <div class="process-timeline__rail" aria-hidden="true">
+            <span class="process-timeline__line"></span>
+            <span class="process-timeline__line process-timeline__line--fill"></span>
+          </div>
+          <ol class="process-timeline__list">
+            <li class="process-timeline__step is-pending" data-step="1">
+              <span class="process-timeline__marker" aria-hidden="true">
+                <span class="process-timeline__num">1</span>
+              </span>
+              <article class="why-card process-timeline__card">
+                <div class="why-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" fill="none"><path d="M24 4L6 14v20l18 10 18-10V14L24 4z" stroke="currentColor" stroke-width="2"/><path d="M18 24l6 6 12-12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </div>
+                <h3 class="why-card__title" data-i18n="process_s1_t">1) Siz bize ulaşırsınız</h3>
+                <p class="why-card__text" data-i18n="process_s1_x">Hedefinizi ve önceliklerinizi kısa bir form ya da görüşmeyle dinleriz.</p>
+              </article>
+            </li>
+            <li class="process-timeline__step is-pending" data-step="2">
+              <span class="process-timeline__marker" aria-hidden="true">
+                <span class="process-timeline__num">2</span>
+              </span>
+              <article class="why-card process-timeline__card">
+                <div class="why-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" fill="none"><path d="M8 40V18l16-10 16 10v22" stroke="currentColor" stroke-width="2"/><path d="M20 40V26h8v14" stroke="currentColor" stroke-width="2"/></svg>
+                </div>
+                <h3 class="why-card__title" data-i18n="process_s2_t">2) İhtiyacı analiz ederiz</h3>
+                <p class="why-card__text" data-i18n="process_s2_x">Mevcut durumunuzu değerlendirir, öncelikli fırsatları netleştiririz.</p>
+              </article>
+            </li>
+            <li class="process-timeline__step is-pending" data-step="3">
+              <span class="process-timeline__marker" aria-hidden="true">
+                <span class="process-timeline__num">3</span>
+              </span>
+              <article class="why-card process-timeline__card">
+                <div class="why-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" fill="none"><path d="M8 36h32M12 28l8-8 8 6 8-10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </div>
+                <h3 class="why-card__title" data-i18n="process_s3_t">3) Çözümü öneririz</h3>
+                <p class="why-card__text" data-i18n="process_s3_x">Bütçe ve hedefinize uygun yol haritasını açık kapsamla paylaşırız.</p>
+              </article>
+            </li>
+            <li class="process-timeline__step is-pending" data-step="4">
+              <span class="process-timeline__marker" aria-hidden="true">
+                <span class="process-timeline__num">4</span>
+              </span>
+              <article class="why-card process-timeline__card">
+                <div class="why-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="26" r="16" stroke="currentColor" stroke-width="2"/><path d="M24 18v10l6 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </div>
+                <h3 class="why-card__title" data-i18n="process_s4_t">4) Uygular ve teslim ederiz</h3>
+                <p class="why-card__text" data-i18n="process_s4_x">Onay adımlarıyla ilerler, çıktıları canlıya alır ve iyileştirmeyi sürdürürüz.</p>
+              </article>
+            </li>
+          </ol>
         </div>
       </div>
     </section>
@@ -623,6 +746,15 @@
               <div class="portfolio-card__body">
                 <h3 class="portfolio-card__title" data-i18n="p7ti">Mente Conm Psicología</h3>
                 <p class="portfolio-card__cat" data-i18n="p7ca">Sağlık · Klinik psikolog sitesi</p>
+                <!-- METRIC: +34% randevu talebi artışı · bar hedefi 68 -->
+                <div class="portfolio-card__metric" data-count="34" data-suffix="%" data-bar="68">
+                  <div class="portfolio-card__metric-row">
+                    <span class="portfolio-card__metric-value" aria-live="polite"><span class="portfolio-card__metric-num">0</span></span>
+                    <span class="portfolio-card__metric-label" data-i18n="p7metric_l">Randevu talebi artışı</span>
+                  </div>
+                  <div class="portfolio-card__metric-bar" aria-hidden="true"><span class="portfolio-card__metric-fill"></span></div>
+                  <p class="portfolio-card__metric-detail" data-i18n="p7metric_d">90 günde online form dönüşümü</p>
+                </div>
               </div>
             </a>
           </article>
@@ -645,6 +777,15 @@
             <div class="portfolio-card__body">
               <h3 class="portfolio-card__title" data-i18n="p1ti">Velta Yapı</h3>
               <p class="portfolio-card__cat" data-i18n="p1ca">İnşaat · Marka sitesi</p>
+              <!-- METRIC: +48% form doldurma · bar hedefi 76 -->
+              <div class="portfolio-card__metric" data-count="48" data-suffix="%" data-bar="76">
+                <div class="portfolio-card__metric-row">
+                  <span class="portfolio-card__metric-value" aria-live="polite"><span class="portfolio-card__metric-num">0</span></span>
+                  <span class="portfolio-card__metric-label" data-i18n="p1metric_l">Form doldurma artışı</span>
+                </div>
+                <div class="portfolio-card__metric-bar" aria-hidden="true"><span class="portfolio-card__metric-fill"></span></div>
+                <p class="portfolio-card__metric-detail" data-i18n="p1metric_d">3 ayda nitelikli talep akışı</p>
+              </div>
             </div>
           </article>
           <article class="portfolio-card reveal">
@@ -666,6 +807,15 @@
             <div class="portfolio-card__body">
               <h3 class="portfolio-card__title" data-i18n="p2ti">Denta Nova Klinik</h3>
               <p class="portfolio-card__cat" data-i18n="p2ca">Sağlık · Dönüşüm odaklı</p>
+              <!-- METRIC: +62% yerel görünürlük · bar hedefi 82 -->
+              <div class="portfolio-card__metric" data-count="62" data-suffix="%" data-bar="82">
+                <div class="portfolio-card__metric-row">
+                  <span class="portfolio-card__metric-value" aria-live="polite"><span class="portfolio-card__metric-num">0</span></span>
+                  <span class="portfolio-card__metric-label" data-i18n="p2metric_l">Yerel görünürlük artışı</span>
+                </div>
+                <div class="portfolio-card__metric-bar" aria-hidden="true"><span class="portfolio-card__metric-fill"></span></div>
+                <p class="portfolio-card__metric-detail" data-i18n="p2metric_d">Harita ve yerel arama performansı</p>
+              </div>
             </div>
           </article>
           <article class="portfolio-card reveal">
@@ -687,6 +837,15 @@
             <div class="portfolio-card__body">
               <h3 class="portfolio-card__title" data-i18n="p3ti">Aura Living</h3>
               <p class="portfolio-card__cat" data-i18n="p3ca">Perakende · Mağaza</p>
+              <!-- METRIC: −28% sepet terki · bar hedefi 56 -->
+              <div class="portfolio-card__metric" data-count="28" data-prefix="−" data-suffix="%" data-bar="56">
+                <div class="portfolio-card__metric-row">
+                  <span class="portfolio-card__metric-value" aria-live="polite"><span class="portfolio-card__metric-num">0</span></span>
+                  <span class="portfolio-card__metric-label" data-i18n="p3metric_l">Sepet terki azalması</span>
+                </div>
+                <div class="portfolio-card__metric-bar" aria-hidden="true"><span class="portfolio-card__metric-fill"></span></div>
+                <p class="portfolio-card__metric-detail" data-i18n="p3metric_d">Mobil katalog ve ödeme akışı iyileştirmesi</p>
+              </div>
             </div>
           </article>
           <article class="portfolio-card reveal">
@@ -708,6 +867,15 @@
             <div class="portfolio-card__body">
               <h3 class="portfolio-card__title" data-i18n="p4ti">Northwind Lojistik</h3>
               <p class="portfolio-card__cat" data-i18n="p4ca">Lojistik · B2B</p>
+              <!-- METRIC: 91% marka tutarlılığı · bar hedefi 91 -->
+              <div class="portfolio-card__metric" data-count="91" data-suffix="%" data-bar="91">
+                <div class="portfolio-card__metric-row">
+                  <span class="portfolio-card__metric-value" aria-live="polite"><span class="portfolio-card__metric-num">0</span></span>
+                  <span class="portfolio-card__metric-label" data-i18n="p4metric_l">Marka tutarlılık skoru</span>
+                </div>
+                <div class="portfolio-card__metric-bar" aria-hidden="true"><span class="portfolio-card__metric-fill"></span></div>
+                <p class="portfolio-card__metric-detail" data-i18n="p4metric_d">Kimlik yenileme + sosyal içerik düzeni</p>
+              </div>
             </div>
           </article>
           <article class="portfolio-card reveal">
@@ -729,6 +897,15 @@
             <div class="portfolio-card__body">
               <h3 class="portfolio-card__title" data-i18n="p5ti">Mimarlık Atölyesi 48</h3>
               <p class="portfolio-card__cat" data-i18n="p5ca">Mimari · Portföy</p>
+              <!-- METRIC: −40% bakım süresi · bar hedefi 65 -->
+              <div class="portfolio-card__metric" data-count="40" data-prefix="−" data-suffix="%" data-bar="65">
+                <div class="portfolio-card__metric-row">
+                  <span class="portfolio-card__metric-value" aria-live="polite"><span class="portfolio-card__metric-num">0</span></span>
+                  <span class="portfolio-card__metric-label" data-i18n="p5metric_l">Bakım süresi azalması</span>
+                </div>
+                <div class="portfolio-card__metric-bar" aria-hidden="true"><span class="portfolio-card__metric-fill"></span></div>
+                <p class="portfolio-card__metric-detail" data-i18n="p5metric_d">Tek panelden içerik ve form yönetimi</p>
+              </div>
             </div>
           </article>
           <article class="portfolio-card reveal">
@@ -750,6 +927,15 @@
             <div class="portfolio-card__body">
               <h3 class="portfolio-card__title" data-i18n="p6ti">Urban Fit Kulüp</h3>
               <p class="portfolio-card__cat" data-i18n="p6ca">Wellness · Üyelik</p>
+              <!-- METRIC: +55% uygulama etkileşimi · bar hedefi 72 -->
+              <div class="portfolio-card__metric" data-count="55" data-suffix="%" data-bar="72">
+                <div class="portfolio-card__metric-row">
+                  <span class="portfolio-card__metric-value" aria-live="polite"><span class="portfolio-card__metric-num">0</span></span>
+                  <span class="portfolio-card__metric-label" data-i18n="p6metric_l">Uygulama etkileşimi</span>
+                </div>
+                <div class="portfolio-card__metric-bar" aria-hidden="true"><span class="portfolio-card__metric-fill"></span></div>
+                <p class="portfolio-card__metric-detail" data-i18n="p6metric_d">Sadakat akışı ve kampanya bildirimleri</p>
+              </div>
             </div>
           </article>
         </div>
@@ -968,6 +1154,10 @@
   </a>
 
   <script src="i18n.js"></script>
+  <script src="card-spotlight.js"></script>
+  <script src="electric-spark.js"></script>
+  <script src="process-timeline.js"></script>
+  <script src="portfolio-metrics.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
