@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="prefs-init.js"></script>
   <meta name="description" content="Ern Web Studio ile iletişime geçin. Projeniz için keşif görüşmesi, teklif ve yol haritası talebinizi güvenli iletişim formu ile iletin.">
   <title>Ern Web Studio — İletişim</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,60 +14,43 @@
 <body>
   <a href="#main" class="skip-link" data-i18n="skip_link">İçeriğe geç</a>
 
-  <div class="top-bar" role="region" data-i18n-aria="top_bar_aria" aria-label="İletişim bilgileri">
-    <div class="container top-bar__inner">
-      <div class="top-bar__left">
-        <a href="tel:+905072882279" class="top-bar__link">
-          <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" fill="currentColor"/></svg>
-          <span>+90 507 288 22 79</span>
-        </a>
-        <a href="mailto:ernwebstudio@gmail.com" class="top-bar__link">
-          <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" fill="currentColor"/></svg>
-          <span>ernwebstudio@gmail.com</span>
-        </a>
-      </div>
-      <div class="top-bar__right">
-        <div class="lang-switch" role="group" data-i18n-aria="aria_lang_switch" aria-label="Site dili">
-          <button type="button" class="lang-switch__btn is-active" id="langTr" aria-pressed="true">TR</button>
-          <button type="button" class="lang-switch__btn" id="langEn" aria-pressed="false">EN</button>
-        </div>
-        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Koyu tema ile görünümü değiştir" aria-pressed="false">
-          <span class="theme-toggle__track" aria-hidden="true"></span>
-          <span class="theme-toggle__thumb" aria-hidden="true"></span>
-          <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 3v2c0 .55.45 1 1 1s1-.45 1-1V3c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 1 0-1.41 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41a.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36l1.06-1.06c.39-.39.39-1.03 0-1.41s-1.03-.39-1.41 0l-1.06 1.06a.996.996 0 1 0 1.41 1.41z"/></svg>
-          <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/></svg>
-        </button>
-      </div>
-    </div>
-  </div>
-
   <header class="header" id="siteHeader">
     <div class="container header__inner">
       <a href="index.html#anasayfa" class="logo" data-i18n-aria="logo_aria" aria-label="Ern Web Studio anasayfa">
         <span class="logo__mark" aria-hidden="true">
-          <svg class="logo__glyph" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M15 7.5v19" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" />
-            <path d="M15 8H8.5M15 16H9.5M15 24H8.5" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" />
-            <path d="M15 7.5L20.5 25 24 13 27.5 25 32 7.5" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
+          <img class="logo__glyph" src="pic/logo3.png" alt="" width="56" height="56" decoding="async">
         </span>
         <span class="logo__text">Ern <span class="logo__accent">Web Studio</span></span>
       </a>
-      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Menüyü aç veya kapat">
-        <span class="nav-toggle__bar"></span>
-        <span class="nav-toggle__bar"></span>
-        <span class="nav-toggle__bar"></span>
-      </button>
-      <nav class="nav" id="primaryNav" data-i18n-aria="nav_aria" aria-label="Ana menü">
-        <ul class="nav__list">
-          <li><a href="index.html#anasayfa" class="nav__link" data-i18n="nav_home">Anasayfa</a></li>
-          <li><a href="index.html#kurumsal" class="nav__link" data-i18n="nav_corporate">Kurumsal</a></li>
-          <li><a href="index.html#hizmetler" class="nav__link" data-i18n="nav_services">Hizmetlerimiz</a></li>
-          <li><a href="index.html#referanslar" class="nav__link" data-i18n="nav_portfolio">Referanslar</a></li>
-          <li><a href="index.html#blog" class="nav__link" data-i18n="nav_blog">Blog</a></li>
-          <li><a href="contact.html" class="nav__link nav__link--cta is-active" aria-current="page" data-i18n="nav_contact">İletişim</a></li>
-        </ul>
-      </nav>
+      <div class="header__end">
+        <nav class="nav" id="primaryNav" data-i18n-aria="nav_aria" aria-label="Ana menü">
+          <ul class="nav__list">
+            <li><a href="index.html#anasayfa" class="nav__link" data-i18n="nav_home">Anasayfa</a></li>
+            <li><a href="index.html#kurumsal" class="nav__link" data-i18n="nav_corporate">Kurumsal</a></li>
+            <li><a href="index.html#hizmetler" class="nav__link" data-i18n="nav_services">Hizmetlerimiz</a></li>
+            <li><a href="index.html#referanslar" class="nav__link" data-i18n="nav_portfolio">Referanslar</a></li>
+            <li><a href="index.html#blog" class="nav__link" data-i18n="nav_blog">Blog</a></li>
+            <li><a href="contact.html" class="nav__link nav__link--cta is-active" aria-current="page" data-i18n="nav_contact">İletişim</a></li>
+          </ul>
+        </nav>
+        <div class="header__controls">
+          <div class="lang-switch" role="group" data-i18n-aria="aria_lang_switch" aria-label="Site dili">
+            <button type="button" class="lang-switch__btn" id="langTr" aria-pressed="true">TR</button>
+            <button type="button" class="lang-switch__btn" id="langEn" aria-pressed="false">EN</button>
+          </div>
+          <button type="button" class="theme-toggle" id="themeToggle" aria-label="Koyu tema ile görünümü değiştir" aria-pressed="false">
+            <span class="theme-toggle__track" aria-hidden="true"></span>
+            <span class="theme-toggle__thumb" aria-hidden="true"></span>
+            <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 3v2c0 .55.45 1 1 1s1-.45 1-1V3c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 1 0-1.41 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41a.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36l1.06-1.06c.39-.39.39-1.03 0-1.41s-1.03-.39-1.41 0l-1.06 1.06a.996.996 0 1 0 1.41 1.41z"/></svg>
+            <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/></svg>
+          </button>
+        </div>
+        <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Menüyü aç veya kapat">
+          <span class="nav-toggle__bar"></span>
+          <span class="nav-toggle__bar"></span>
+          <span class="nav-toggle__bar"></span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -198,11 +182,7 @@
       <div class="footer__brand">
         <a href="index.html#anasayfa" class="logo logo--footer" data-i18n-aria="logo_aria" aria-label="Ern Web Studio anasayfa">
           <span class="logo__mark" aria-hidden="true">
-            <svg class="logo__glyph" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M15 7.5v19" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" />
-              <path d="M15 8H8.5M15 16H9.5M15 24H8.5" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" />
-              <path d="M15 7.5L20.5 25 24 13 27.5 25 32 7.5" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
+            <img class="logo__glyph" src="pic/logo3.png" alt="" width="56" height="56" decoding="async">
           </span>
           <span class="logo__text">Ern <span class="logo__accent">Web Studio</span></span>
         </a>
@@ -246,10 +226,10 @@
       <div class="container footer__bottom-inner">
         <p class="footer__copy">© <span id="year"></span> Ern Web Studio. <span data-i18n="footer_copy">Tüm hakları saklıdır.</span></p>
         <nav class="footer__legal" aria-label="Yasal">
-          <a href="#" data-i18n="legal_kvkk">KVKK</a>
-          <a href="#" data-i18n="legal_privacy">Gizlilik Politikası</a>
-          <a href="#" data-i18n="legal_terms">Kullanım Koşulları</a>
-          <a href="#" data-i18n="legal_cookies">Çerez Politikası</a>
+          <a href="kvkk.html" data-i18n="legal_kvkk">KVKK</a>
+          <a href="privacy.html" data-i18n="legal_privacy">Gizlilik Politikası</a>
+          <a href="terms.html" data-i18n="legal_terms">Kullanım Koşulları</a>
+          <a href="cookies.html" data-i18n="legal_cookies">Çerez Politikası</a>
         </nav>
       </div>
     </div>

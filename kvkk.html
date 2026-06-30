@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="prefs-init.js"></script>
+  <meta name="description" content="Ern Web Studio KVKK aydınlatma metni.">
+  <title>KVKK Aydınlatma Metni — Ern Web Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-legal-page="kvkk">
+  <a href="#main" class="skip-link" data-i18n="skip_link">İçeriğe geç</a>
+
+  <header class="header" id="siteHeader">
+    <div class="container header__inner">
+      <a href="index.html#anasayfa" class="logo" data-i18n-aria="logo_aria" aria-label="Ern Web Studio anasayfa">
+        <span class="logo__mark" aria-hidden="true">
+          <img class="logo__glyph" src="pic/logo3.png" alt="" width="56" height="56" decoding="async">
+        </span>
+        <span class="logo__text">Ern <span class="logo__accent">Web Studio</span></span>
+      </a>
+      <div class="header__end">
+        <nav class="nav" id="primaryNav" data-i18n-aria="nav_aria" aria-label="Ana menü">
+          <ul class="nav__list">
+            <li><a href="index.html#anasayfa" class="nav__link" data-i18n="nav_home">Anasayfa</a></li>
+            <li><a href="index.html#kurumsal" class="nav__link" data-i18n="nav_corporate">Kurumsal</a></li>
+            <li><a href="index.html#hizmetler" class="nav__link" data-i18n="nav_services">Hizmetlerimiz</a></li>
+            <li><a href="index.html#referanslar" class="nav__link" data-i18n="nav_portfolio">Referanslar</a></li>
+            <li><a href="index.html#blog" class="nav__link" data-i18n="nav_blog">Blog</a></li>
+            <li><a href="contact.html" class="nav__link nav__link--cta" data-i18n="nav_contact">İletişim</a></li>
+          </ul>
+        </nav>
+        <div class="header__controls">
+          <div class="lang-switch" role="group" data-i18n-aria="aria_lang_switch" aria-label="Site dili">
+            <button type="button" class="lang-switch__btn" id="langTr" aria-pressed="true">TR</button>
+            <button type="button" class="lang-switch__btn" id="langEn" aria-pressed="false">EN</button>
+          </div>
+          <button type="button" class="theme-toggle" id="themeToggle" aria-label="Koyu tema ile görünümü değiştir" aria-pressed="false">
+            <span class="theme-toggle__track" aria-hidden="true"></span>
+            <span class="theme-toggle__thumb" aria-hidden="true"></span>
+            <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 3v2c0 .55.45 1 1 1s1-.45 1-1V3c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 1 0-1.41 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41a.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36l1.06-1.06c.39-.39.39-1.03 0-1.41s-1.03-.39-1.41 0l-1.06 1.06a.996.996 0 1 0 1.41 1.41z"/></svg>
+            <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/></svg>
+          </button>
+        </div>
+        <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Menüyü aç veya kapat">
+          <span class="nav-toggle__bar"></span>
+          <span class="nav-toggle__bar"></span>
+          <span class="nav-toggle__bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="navBackdrop" class="nav-backdrop" aria-hidden="true"></div>
+
+  <main id="main" class="legal-page">
+    <div class="container legal-page__grid">
+      <aside class="legal-page__aside reveal">
+        <nav class="legal-nav" data-i18n-aria="legal_nav_aria" aria-label="Yasal belgeler">
+          <p class="legal-nav__title" data-i18n="legal_related_title">Yasal belgeler</p>
+          <ul class="legal-nav__list">
+            <li><a href="kvkk.html" class="legal-nav__link" data-legal-nav="kvkk" data-i18n="legal_kvkk">KVKK</a></li>
+            <li><a href="privacy.html" class="legal-nav__link" data-legal-nav="privacy" data-i18n="legal_privacy">Gizlilik Politikası</a></li>
+            <li><a href="terms.html" class="legal-nav__link" data-legal-nav="terms" data-i18n="legal_terms">Kullanım Koşulları</a></li>
+            <li><a href="cookies.html" class="legal-nav__link" data-legal-nav="cookies" data-i18n="legal_cookies">Çerez Politikası</a></li>
+          </ul>
+        </nav>
+      </aside>
+      <article class="legal-prose reveal reveal--delay">
+        <header class="legal-prose__head">
+          <p class="eyebrow" data-i18n="legal_eyebrow">Yasal</p>
+          <h1 class="legal-prose__title" data-legal-title>KVKK Aydınlatma Metni</h1>
+          <p class="legal-prose__updated" data-legal-updated>Son güncelleme: 30 Haziran 2026</p>
+          <p class="legal-prose__intro" data-legal-intro></p>
+        </header>
+        <div id="legalContent" class="legal-prose__body"></div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a href="index.html#anasayfa" class="logo logo--footer" data-i18n-aria="logo_aria" aria-label="Ern Web Studio anasayfa">
+          <span class="logo__mark" aria-hidden="true">
+            <img class="logo__glyph" src="pic/logo3.png" alt="" width="48" height="48" decoding="async">
+          </span>
+          <span class="logo__text">Ern <span class="logo__accent">Web Studio</span></span>
+        </a>
+        <p class="footer__legal-name" data-i18n="footer_legal_name">Ern Web Studio Dijital Tasarım ve Bilişim Hizmetleri Ltd. Şti.</p>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="container footer__bottom-inner">
+        <p class="footer__copy">© <span id="year"></span> Ern Web Studio. <span data-i18n="footer_copy">Tüm hakları saklıdır.</span></p>
+        <nav class="footer__legal" aria-label="Yasal">
+          <a href="kvkk.html" data-i18n="legal_kvkk">KVKK</a>
+          <a href="privacy.html" data-i18n="legal_privacy">Gizlilik Politikası</a>
+          <a href="terms.html" data-i18n="legal_terms">Kullanım Koşulları</a>
+          <a href="cookies.html" data-i18n="legal_cookies">Çerez Politikası</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="i18n.js"></script>
+  <script src="legal-content.js"></script>
+  <script src="legal.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

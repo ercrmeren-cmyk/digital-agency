@@ -116,6 +116,11 @@
       if (key && dict[key] !== undefined) el.setAttribute("aria-label", dict[key]);
     });
 
+    document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n-alt");
+      if (key && dict[key] !== undefined) el.setAttribute("alt", dict[key]);
+    });
+
     if (langTr && langEn) {
       langTr.classList.toggle("is-active", lang === "tr");
       langEn.classList.toggle("is-active", lang === "en");
@@ -216,19 +221,15 @@
   }
 
   function syncHeaderMetrics() {
-    var topbar = document.querySelector(".top-bar");
-    var topbarHeight = topbar ? topbar.offsetHeight : 0;
     var headerHeight = siteHeader ? siteHeader.offsetHeight : 0;
     var root = document.documentElement;
-    root.style.setProperty("--topbar-h", topbarHeight + "px");
+    root.style.setProperty("--topbar-h", "0px");
     root.style.setProperty("--header-h", headerHeight + "px");
   }
 
   function getFixedHeaderHeight() {
-    var topbar = document.querySelector(".top-bar");
-    var t = topbar ? topbar.offsetHeight : 0;
     var h = siteHeader ? siteHeader.offsetHeight : 0;
-    return t + h + 16;
+    return h + 16;
   }
 
   function smoothScrollToHash(hash) {
@@ -370,6 +371,7 @@
 
   initTheme();
   initLang();
+  document.documentElement.classList.add("prefs-ready");
   syncHeaderMetrics();
 
   if (themeToggle) {
