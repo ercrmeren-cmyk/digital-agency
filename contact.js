@@ -1,17 +1,8 @@
 (function () {
   "use strict";
 
-  // Replace these with your EmailJS dashboard values (contact.js)
-  var EMAILJS_PUBLIC_KEY = "YOUR_PUBLIC_KEY";
-  var EMAILJS_SERVICE_ID = "YOUR_SERVICE_ID";
-  var EMAILJS_TEMPLATE_ID = "YOUR_TEMPLATE_ID";
-
   var form = document.getElementById("contactForm");
   if (!form) return;
-
-  if (typeof emailjs !== "undefined") {
-    emailjs.init(EMAILJS_PUBLIC_KEY);
-  }
 
   var nameInput = document.getElementById("name");
   var emailInput = document.getElementById("email");
@@ -198,14 +189,24 @@
     setLoading(true);
     setStatus("", t("cf_submit_loading", "Sending your request..."));
 
-    if (typeof emailjs === "undefined") {
-      setLoading(false);
-      setStatus("error", t("cf_submit_fallback", "Something went wrong. Please email us directly."));
-      return;
-    }
-
-    emailjs
-      .sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, form)
+    fetch("/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: nameInput.value,
+        email: emailInput.value,
+        subject: subjectInput.value,
+        message: messageInput.value,
+      }),
+    })
+      .then(function (res) {
+        return res.json().then(function (data) {
+          if (!res.ok) {
+            throw new Error(data.error || "Request failed");
+          }
+          return data;
+        });
+      })
       .then(function () {
         form.reset();
         captchaCheck.checked = false;
