@@ -1,8 +1,17 @@
 (function () {
   "use strict";
 
+  // Replace these with your EmailJS dashboard values (contact.js)
+  var EMAILJS_PUBLIC_KEY = "YOUR_PUBLIC_KEY";
+  var EMAILJS_SERVICE_ID = "YOUR_SERVICE_ID";
+  var EMAILJS_TEMPLATE_ID = "YOUR_TEMPLATE_ID";
+
   var form = document.getElementById("contactForm");
   if (!form) return;
+
+  if (typeof emailjs !== "undefined") {
+    emailjs.init(EMAILJS_PUBLIC_KEY);
+  }
 
   var nameInput = document.getElementById("name");
   var emailInput = document.getElementById("email");
@@ -189,16 +198,25 @@
     setLoading(true);
     setStatus("", t("cf_submit_loading", "Sending your request..."));
 
-    window.setTimeout(function () {
-      try {
+    if (typeof emailjs === "undefined") {
+      setLoading(false);
+      setStatus("error", t("cf_submit_fallback", "Something went wrong. Please email us directly."));
+      return;
+    }
+
+    emailjs
+      .sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, form)
+      .then(function () {
         form.reset();
+        captchaCheck.checked = false;
         updateCounter();
         setStatus("success", t("cf_submit_success", "Thank you. Your request has been received. We will reply shortly."));
-      } catch (err) {
+      })
+      .catch(function () {
         setStatus("error", t("cf_submit_fallback", "Something went wrong. Please email us directly."));
-      } finally {
+      })
+      .finally(function () {
         setLoading(false);
-      }
-    }, 1100);
+      });
   });
 })();
