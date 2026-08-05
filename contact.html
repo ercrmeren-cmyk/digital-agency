@@ -6,14 +6,70 @@
   <script src="prefs-init.js"></script>
   <meta name="description" content="Ern Web Studio ile iletişime geçin. Projeniz için keşif görüşmesi, teklif ve yol haritası talebinizi güvenli iletişim formu ile iletin.">
   <title>Ern Web Studio — İletişim</title>
+  <link rel="canonical" href="https://ernwebstudio.com/contact.html">
   <link rel="icon" href="pic/logo1.jpeg" type="image/jpeg">
   <link rel="apple-touch-icon" href="pic/logo1.jpeg">
+  <meta name="theme-color" content="#0a0a0f">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ern Web Studio">
+  <meta property="og:url" content="https://ernwebstudio.com/contact.html">
+  <meta property="og:title" content="Ern Web Studio — İletişim">
+  <meta property="og:description" content="Projeniz için keşif görüşmesi, teklif ve yol haritası talebinizi güvenli iletişim formu ile iletin.">
+  <meta property="og:image" content="https://ernwebstudio.com/pic/logo1.jpeg">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ern Web Studio — İletişim">
+  <meta name="twitter:description" content="Projeniz için keşif görüşmesi, teklif ve yol haritası talebinizi güvenli iletişim formu ile iletin.">
+  <meta name="twitter:image" content="https://ernwebstudio.com/pic/logo1.jpeg">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="premium.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "url": "https://ernwebstudio.com/contact.html",
+    "name": "Ern Web Studio — İletişim",
+    "mainEntity": {
+      "@type": "Organization",
+      "name": "Ern Web Studio",
+      "url": "https://ernwebstudio.com/",
+      "email": "ernwebstudio@gmail.com",
+      "telephone": "+90-507-288-22-79",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "email": "ernwebstudio@gmail.com",
+        "telephone": "+90-507-288-22-79",
+        "availableLanguage": ["tr", "en"]
+      }
+    }
+  }
+  </script>
 </head>
-<body>
+<body class="contact-page">
+  <div class="preloader" id="preloader" role="status" aria-live="polite">
+    <div class="preloader__inner">
+      <svg class="preloader__circuit" viewBox="0 0 120 72" fill="none" aria-hidden="true">
+        <path class="preloader__trace" d="M4 52h22l14-32h18l10 22h16l12-14h20" />
+        <path class="preloader__trace preloader__trace--2" d="M4 20h30l12 32h20l10-18h18l10 12h16" />
+        <circle class="preloader__node" style="--node-i: 0" cx="26" cy="52" r="2.6" />
+        <circle class="preloader__node" style="--node-i: 1" cx="58" cy="20" r="2.6" />
+        <circle class="preloader__node" style="--node-i: 2" cx="68" cy="42" r="2.6" />
+        <circle class="preloader__node" style="--node-i: 3" cx="96" cy="28" r="2.6" />
+        <circle class="preloader__node" style="--node-i: 4" cx="46" cy="52" r="2.6" />
+      </svg>
+      <div class="preloader__bar" aria-hidden="true"><span></span></div>
+      <p class="preloader__label">Ern Web Studio</p>
+    </div>
+  </div>
+
   <a href="#main" class="skip-link" data-i18n="skip_link">İçeriğe geç</a>
 
   <header class="header" id="siteHeader">
@@ -133,6 +189,15 @@
               </button>
               <p class="contact-form__status" id="formStatus" role="status" aria-live="polite"></p>
             </div>
+
+            <p class="scarcity">
+              <span class="scarcity__pip" aria-hidden="true"></span>
+              <span>
+                <span data-i18n="scarcity_pre">Bu ay yeni proje için</span>
+                <strong class="scarcity__count" data-scarcity-count>3</strong>
+                <span data-i18n="scarcity_post">kontenjan kaldı.</span>
+              </span>
+            </p>
           </form>
         </div>
 
@@ -257,5 +322,6 @@
   <script src="energy-line.js"></script>
   <script src="script.js"></script>
   <script src="contact.js"></script>
+  <script src="premium.js" defer></script>
 </body>
 </html>

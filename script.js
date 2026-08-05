@@ -32,11 +32,7 @@
 
   function applyTheme(theme) {
     var root = document.documentElement;
-    if (theme === "dark") {
-      root.setAttribute("data-theme", "dark");
-    } else {
-      root.removeAttribute("data-theme");
-    }
+    root.setAttribute("data-theme", theme === "light" ? "light" : "dark");
     if (themeToggle) {
       themeToggle.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
       var dict = getLangDict();
@@ -48,11 +44,7 @@
   }
 
   function initTheme() {
-    var stored = getStoredTheme();
-    var prefersDark =
-      window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    var theme = stored === "dark" || stored === "light" ? stored : prefersDark ? "dark" : "light";
-    applyTheme(theme);
+    applyTheme(getStoredTheme() === "light" ? "light" : "dark");
   }
 
   function toggleTheme() {

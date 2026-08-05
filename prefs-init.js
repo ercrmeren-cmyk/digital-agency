@@ -7,26 +7,17 @@
 
   try {
     var storedTheme = localStorage.getItem(STORAGE_THEME);
-    var prefersDark =
-      window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    var theme =
-      storedTheme === "dark" || storedTheme === "light"
-        ? storedTheme
-        : prefersDark
-          ? "dark"
-          : "light";
+    // Obsidian dark is the canonical brand experience; light is opt-in.
+    var theme = storedTheme === "light" ? "light" : "dark";
 
-    if (theme === "dark") {
-      root.setAttribute("data-theme", "dark");
-    } else {
-      root.removeAttribute("data-theme");
-    }
+    root.setAttribute("data-theme", theme);
 
     var storedLang = localStorage.getItem(STORAGE_LANG);
     var lang = storedLang === "en" || storedLang === "tr" ? storedLang : "tr";
     root.setAttribute("lang", lang === "en" ? "en" : "tr");
     root.setAttribute("data-lang", lang);
   } catch (e) {
+    root.setAttribute("data-theme", "dark");
     root.setAttribute("data-lang", "tr");
   }
 })();

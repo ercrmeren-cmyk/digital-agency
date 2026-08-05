@@ -6,14 +6,118 @@
   <script src="prefs-init.js"></script>
   <meta name="description" content="Ern Web Studio — SEO, GEO, web tasarım, yazılım ve dijital pazarlama ile markanızı dijitalde büyüten İstanbul merkezli ajans. Teklif ve danışmanlık için iletişime geçin.">
   <title>Ern Web Studio — Dijital Ajans</title>
+  <link rel="canonical" href="https://ernwebstudio.com/">
   <link rel="icon" href="pic/logo1.jpeg" type="image/jpeg">
   <link rel="apple-touch-icon" href="pic/logo1.jpeg">
+  <meta name="theme-color" content="#0a0a0f">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ern Web Studio">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://ernwebstudio.com/">
+  <meta property="og:title" content="Ern Web Studio — Dijital Ajans">
+  <meta property="og:description" content="Sıfırdan premium web siteleri kuruyor, mevcut siteleri yeniliyor, SEO ve GEO yönetiyor, alan adı ve hosting kurulumunu üstleniyoruz.">
+  <meta property="og:image" content="https://ernwebstudio.com/pic/logo1.jpeg">
+  <meta property="og:image:alt" content="Ern Web Studio">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ern Web Studio — Dijital Ajans">
+  <meta name="twitter:description" content="Sıfırdan premium web siteleri kuruyor, mevcut siteleri yeniliyor, SEO ve GEO yönetiyor, alan adı ve hosting kurulumunu üstleniyoruz.">
+  <meta name="twitter:image" content="https://ernwebstudio.com/pic/logo1.jpeg">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="premium.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://ernwebstudio.com/#organization",
+        "name": "Ern Web Studio",
+        "legalName": "Ern Web Studio Dijital Tasarım ve Bilişim Hizmetleri Ltd. Şti.",
+        "url": "https://ernwebstudio.com/",
+        "logo": "https://ernwebstudio.com/pic/logo1.jpeg",
+        "email": "ernwebstudio@gmail.com",
+        "telephone": "+90-507-288-22-79",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Abdurrahmangazi Mah. Ravza Cad. 27B",
+          "addressLocality": "Sancaktepe",
+          "addressRegion": "İstanbul",
+          "addressCountry": "TR"
+        },
+        "sameAs": ["https://www.instagram.com/"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://ernwebstudio.com/#website",
+        "url": "https://ernwebstudio.com/",
+        "name": "Ern Web Studio",
+        "inLanguage": ["tr-TR", "en-US"],
+        "publisher": { "@id": "https://ernwebstudio.com/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "name": "Ern Web Studio Dijital Üretim Paneli",
+        "url": "https://ernwebstudio.com/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "browserRequirements": "Requires JavaScript",
+        "provider": { "@id": "https://ernwebstudio.com/#organization" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TRY" }
+      },
+      {
+        "@type": "Service",
+        "name": "Web tasarım ve geliştirme",
+        "serviceType": "Web design and development",
+        "provider": { "@id": "https://ernwebstudio.com/#organization" },
+        "areaServed": "TR",
+        "description": "Sıfırdan premium web sitesi kurulumu ve mevcut sitelerin yenilenmesi."
+      },
+      {
+        "@type": "Service",
+        "name": "SEO ve GEO danışmanlığı",
+        "serviceType": "Search engine and generative engine optimization",
+        "provider": { "@id": "https://ernwebstudio.com/#organization" },
+        "areaServed": "TR",
+        "description": "Arama motoru ve üretken arama görünürlüğü için teknik SEO, içerik ve yerel GEO çalışmaları."
+      },
+      {
+        "@type": "Service",
+        "name": "Alan adı ve hosting kurulumu",
+        "serviceType": "Domain and hosting setup",
+        "provider": { "@id": "https://ernwebstudio.com/#organization" },
+        "areaServed": "TR",
+        "description": "Alan adı tescili, DNS yapılandırması, hosting ve kurumsal e-posta kurulumu."
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
+  <div class="preloader" id="preloader" role="status" aria-live="polite">
+    <div class="preloader__inner">
+      <svg class="preloader__circuit" viewBox="0 0 120 72" fill="none" aria-hidden="true">
+        <path class="preloader__trace" d="M4 52h22l14-32h18l10 22h16l12-14h20" />
+        <path class="preloader__trace preloader__trace--2" d="M4 20h30l12 32h20l10-18h18l10 12h16" />
+        <circle class="preloader__node" style="--node-i: 0" cx="26" cy="52" r="2.6" />
+        <circle class="preloader__node" style="--node-i: 1" cx="58" cy="20" r="2.6" />
+        <circle class="preloader__node" style="--node-i: 2" cx="68" cy="42" r="2.6" />
+        <circle class="preloader__node" style="--node-i: 3" cx="96" cy="28" r="2.6" />
+        <circle class="preloader__node" style="--node-i: 4" cx="46" cy="52" r="2.6" />
+      </svg>
+      <div class="preloader__bar" aria-hidden="true"><span></span></div>
+      <p class="preloader__label">Ern Web Studio</p>
+    </div>
+  </div>
+
   <a href="#anasayfa" class="skip-link" data-i18n="skip_link">İçeriğe geç</a>
 
   <header class="header" id="siteHeader">
@@ -89,7 +193,7 @@
           <div class="hero__intro hero__enter" style="--enter-i: 3">
             <p class="hero__value" data-i18n="hero_value_for_whom">Büyümek isteyen işletmeler için strateji, tasarım ve yazılımı tek ekipte birleştiriyoruz.</p>
             <p class="hero__kicker" data-i18n="hero_kicker">Sermayeniz bir tık uzağınızda değil: doğru ekip ve planla her hedefe dokunabilirsiniz.</p>
-            <p class="hero__lead" data-i18n="hero_lead">İşinizi dijitalde büyütmek için ihtiyaç duyduğunuz SEO, GEO, reklam, web ve yazılım yetkinlikleri Ern Web Studio’da tek merkezde buluşur. Markanızın hikâyesini netleştirir, deneyimi güçlendirir ve ölçülebilir trafik ile dönüşüm planlarıyla görünürlüğünüzü yükseltiriz.</p>
+            <p class="hero__lead" data-i18n="hero_lead">Sıfırdan premium web siteleri kuruyor, mevcut sitelerinizi yeniliyor, SEO ve GEO tarafını uçtan uca yönetiyor, alan adı ve hosting kurulumunu sizin yerinize üstleniyoruz.</p>
           </div>
           <div class="hero__actions hero__enter" style="--enter-i: 4">
             <a href="contact.html" class="btn btn--primary btn--shine" data-i18n="cta_btn_start_project">Projene Başla</a>
@@ -623,6 +727,24 @@
             <li><span class="about__check" aria-hidden="true">✓</span> <span data-i18n="about_li2">Strateji — Öncelik sırası net yol haritaları; kaynaklarınız doğru adımlara yönlendirilir.</span></li>
             <li><span class="about__check" aria-hidden="true">✓</span> <span data-i18n="about_li3">Sonuç Odaklılık — Dönüşüm, süre ve maliyet göstergeleri üzerinden şeffaf raporlama.</span></li>
           </ul>
+          <ul class="about-stats" data-i18n-aria="about_stats_aria" aria-label="Ekip göstergeleri">
+            <li class="about-stat">
+              <span class="about-stat__value" data-stat-count="22" data-suffix="+">0+</span>
+              <span class="about-stat__label" data-i18n="about_stat1">Teslim edilen proje</span>
+            </li>
+            <li class="about-stat">
+              <span class="about-stat__value" data-stat-count="5" data-suffix="+">0+</span>
+              <span class="about-stat__label" data-i18n="about_stat2">Yıllık sektör birikimi</span>
+            </li>
+            <li class="about-stat">
+              <span class="about-stat__value" data-stat-count="12" data-suffix="">0</span>
+              <span class="about-stat__label" data-i18n="about_stat3">Uçtan uca hizmet alanı</span>
+            </li>
+            <li class="about-stat">
+              <span class="about-stat__value" data-stat-count="24" data-suffix="s">0s</span>
+              <span class="about-stat__label" data-i18n="about_stat4">Saat içinde ilk dönüş</span>
+            </li>
+          </ul>
         </div>
       </div>
       <div class="container">
@@ -830,18 +952,18 @@
                 height="440"
               >
               <div class="portfolio-card__overlay">
-                <p class="portfolio-card__result" data-i18n="p3re">Katalog sunumu ve mobil deneyim ile sepet terk oranında düşüş, ortalama sipariş değerinde iyileşme.</p>
+                <p class="portfolio-card__result" data-i18n="p3re">Katalog sunumu ve sadeleşen mobil ödeme akışıyla sepetini tamamlayan müşteri oranı yükseldi, ortalama sipariş değeri arttı.</p>
                 <span class="portfolio-card__tag" data-i18n="p3tg">E-ticaret</span>
               </div>
             </div>
             <div class="portfolio-card__body">
               <h3 class="portfolio-card__title" data-i18n="p3ti">Aura Living</h3>
               <p class="portfolio-card__cat" data-i18n="p3ca">Perakende · Mağaza</p>
-              <!-- METRIC: −28% sepet terki · bar hedefi 56 -->
-              <div class="portfolio-card__metric" data-count="28" data-prefix="−" data-suffix="%" data-bar="56">
+              <!-- METRIC: 94% ödeme tamamlama · bar hedefi 94 -->
+              <div class="portfolio-card__metric" data-count="94" data-suffix="%" data-bar="94">
                 <div class="portfolio-card__metric-row">
                   <span class="portfolio-card__metric-value" aria-live="polite"><span class="portfolio-card__metric-num">0</span></span>
-                  <span class="portfolio-card__metric-label" data-i18n="p3metric_l">Sepet terki azalması</span>
+                  <span class="portfolio-card__metric-label" data-i18n="p3metric_l">Ödeme tamamlama oranı</span>
                 </div>
                 <div class="portfolio-card__metric-bar" aria-hidden="true"><span class="portfolio-card__metric-fill"></span></div>
                 <p class="portfolio-card__metric-detail" data-i18n="p3metric_d">Mobil katalog ve ödeme akışı iyileştirmesi</p>
@@ -890,18 +1012,18 @@
                 height="440"
               >
               <div class="portfolio-card__overlay">
-                <p class="portfolio-card__result" data-i18n="p5re">Tek panelden içerik ve formların yönetimi; bakım maliyetinde sadeleşme ve hızlı güncelleme.</p>
+                <p class="portfolio-card__result" data-i18n="p5re">Tek panelden içerik ve form yönetimi; güncellemeler belirgin biçimde hızlandı ve bakım süreci sadeleşti.</p>
                 <span class="portfolio-card__tag" data-i18n="p5tg">Yazılım</span>
               </div>
             </div>
             <div class="portfolio-card__body">
               <h3 class="portfolio-card__title" data-i18n="p5ti">Mimarlık Atölyesi 48</h3>
               <p class="portfolio-card__cat" data-i18n="p5ca">Mimari · Portföy</p>
-              <!-- METRIC: −40% bakım süresi · bar hedefi 65 -->
-              <div class="portfolio-card__metric" data-count="40" data-prefix="−" data-suffix="%" data-bar="65">
+              <!-- METRIC: 1.7x daha hızlı güncelleme · bar hedefi 78 -->
+              <div class="portfolio-card__metric" data-count="1.7" data-decimals="1" data-suffix="x" data-bar="78">
                 <div class="portfolio-card__metric-row">
                   <span class="portfolio-card__metric-value" aria-live="polite"><span class="portfolio-card__metric-num">0</span></span>
-                  <span class="portfolio-card__metric-label" data-i18n="p5metric_l">Bakım süresi azalması</span>
+                  <span class="portfolio-card__metric-label" data-i18n="p5metric_l">Daha hızlı güncelleme</span>
                 </div>
                 <div class="portfolio-card__metric-bar" aria-hidden="true"><span class="portfolio-card__metric-fill"></span></div>
                 <p class="portfolio-card__metric-detail" data-i18n="p5metric_d">Tek panelden içerik ve form yönetimi</p>
@@ -1021,6 +1143,14 @@
           <p class="cta-band__lead" data-i18n="cta_lead_final">Fikirlerinizi gerçek dijital ürünlere dönüştürmeniz için strateji, tasarım ve yazılımı tek akışta birleştiriyoruz.</p>
           <p class="cta-band__trust" data-i18n="cta_trustline">Hızlı dönüş · Ücretsiz ön görüşme · Taahhütsüz değerlendirme</p>
           <p class="cta-band__micro" data-i18n="cta_micro_nextstep">Mesajınızı inceler, en geç 24 saat içinde dönüş yaparız. Spam yok, baskı yok.</p>
+          <p class="scarcity">
+            <span class="scarcity__pip" aria-hidden="true"></span>
+            <span>
+              <span data-i18n="scarcity_pre">Bu ay yeni proje için</span>
+              <strong class="scarcity__count" data-scarcity-count>3</strong>
+              <span data-i18n="scarcity_post">kontenjan kaldı.</span>
+            </span>
+          </p>
         </div>
         <div class="cta-band__actions reveal">
           <a href="contact.html" class="btn btn--light" data-i18n="cta_btn_get_in_touch">İletişime Geç</a>
@@ -1159,5 +1289,8 @@
   <script src="process-timeline.js"></script>
   <script src="portfolio-metrics.js"></script>
   <script src="script.js"></script>
+  <script src="premium.js" defer></script>
+  <script src="hero-orb.js" defer></script>
+  <script src="about-network.js" defer></script>
 </body>
 </html>
