@@ -53,79 +53,115 @@
      Custom cursor — electric dot with a lagging glow trail
      --------------------------------------------------------------------- */
 
+  var INTERACTIVE =
+    "a, button, input, textarea, select, label, summary, [role='button']," +
+    " [tabindex]:not([tabindex='-1']), .service-card, .portfolio-card, .blog-card," +
+    " .why-card, .contact__card, .about-stat, .hero__trust-chip, .social-link";
+
   function initCursor() {
     if (reduced) return;
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
-    var dot = document.createElement("div");
-    dot.className = "e-cursor";
-    dot.setAttribute("aria-hidden", "true");
+    var root = document.documentElement;
 
-    var trail = document.createElement("div");
-    trail.className = "e-cursor__trail";
-    trail.setAttribute("aria-hidden", "true");
+    function layer(className, innerClass) {
+      var outer = document.createElement("div");
+      outer.className = className;
+      outer.setAttribute("aria-hidden", "true");
+      var inner = document.createElement("span");
+      inner.className = innerClass;
+      outer.appendChild(inner);
+      document.body.appendChild(outer);
+      return outer;
+    }
 
-    document.body.appendChild(trail);
-    document.body.appendChild(dot);
+    var ring = layer("e-cursor__ring", "e-cursor__ring-inner");
+    var dot = layer("e-cursor", "e-cursor__dot");
 
+    // Start centred so the very first frame has somewhere sane to be.
     var mx = window.innerWidth / 2;
     var my = window.innerHeight / 2;
-    var tx = mx;
-    var ty = my;
-    var ready = false;
+    var rx = mx;
+    var ry = my;
+    var hovering = false;
+    var started = false;
 
+    function activate() {
+      if (started) return;
+      started = true;
+      rx = mx;
+      ry = my;
+      root.classList.add("cursor-active");
+    }
+
+    // pointerover fires for every element under the pointer, so the hover
+    // state is derived from the current target rather than tracked with
+    // enter/leave pairs that can desync on nested markup.
     document.addEventListener(
       "pointermove",
       function (e) {
+        if (e.pointerType === "touch") return;
         mx = e.clientX;
         my = e.clientY;
-        if (!ready) {
-          ready = true;
-          tx = mx;
-          ty = my;
-          document.body.classList.add("cursor-ready");
-        }
-      },
-      { passive: true }
-    );
+        activate();
 
-    document.addEventListener("pointerleave", function () {
-      document.body.classList.remove("cursor-ready");
-    });
-
-    document.addEventListener("pointerenter", function () {
-      if (ready) document.body.classList.add("cursor-ready");
-    });
-
-    var INTERACTIVE = "a, button, input, textarea, select, [role='button'], .service-card, .portfolio-card, .blog-card";
-
-    document.addEventListener(
-      "pointerover",
-      function (e) {
-        var target = e.target;
-        if (target && target.closest && target.closest(INTERACTIVE)) {
-          document.body.classList.add("cursor-hover");
+        var next = !!(e.target && e.target.closest && e.target.closest(INTERACTIVE));
+        if (next !== hovering) {
+          hovering = next;
+          root.classList.toggle("cursor-hover", hovering);
         }
       },
       { passive: true }
     );
 
     document.addEventListener(
-      "pointerout",
+      "pointerdown",
       function (e) {
-        var target = e.target;
-        if (target && target.closest && target.closest(INTERACTIVE)) {
-          document.body.classList.remove("cursor-hover");
-        }
+        if (e.pointerType === "touch") return;
+        root.classList.add("cursor-press");
       },
       { passive: true }
     );
 
+    document.addEventListener(
+      "pointerup",
+      function () {
+        root.classList.remove("cursor-press");
+      },
+      { passive: true }
+    );
+
+    // Only fade out when the pointer truly leaves the window.
+    document.addEventListener("mouseleave", function (e) {
+      if (e.relatedTarget === null && !e.toElement) {
+        root.classList.remove("cursor-active", "cursor-hover", "cursor-press");
+        started = false;
+      }
+    });
+
+    window.addEventListener("blur", function () {
+      root.classList.remove("cursor-hover", "cursor-press");
+    });
+
+    // Keyboard focus should light the ring too, so the two input modes match.
+    document.addEventListener("focusin", function (e) {
+      if (e.target && e.target.matches && e.target.matches(INTERACTIVE)) {
+        root.classList.add("cursor-hover");
+      }
+    });
+
+    document.addEventListener("focusout", function () {
+      if (!hovering) root.classList.remove("cursor-hover");
+    });
+
+    // One always-on loop: the dot tracks the pointer exactly, the ring eases
+    // toward it, and snaps tighter while over something interactive.
     function render() {
-      tx += (mx - tx) * 0.16;
-      ty += (my - ty) * 0.16;
+      var ease = hovering ? 0.42 : 0.15;
+      rx += (mx - rx) * ease;
+      ry += (my - ry) * ease;
       dot.style.transform = "translate3d(" + mx + "px," + my + "px,0)";
-      trail.style.transform = "translate3d(" + tx + "px," + ty + "px,0)";
+      ring.style.transform = "translate3d(" + rx + "px," + ry + "px,0)";
       window.requestAnimationFrame(render);
     }
 

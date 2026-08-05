@@ -349,8 +349,12 @@ h3,
 }
 
 /* Page reveal after preloader */
-.page-reveal > * {
-  animation: page-in 0.7s var(--ease-out) both;
+/* `backwards` rather than `both` on purpose: a *finished* animation still wins
+   over inline styles, so `both` would permanently pin `transform: none` onto
+   every direct child of <body> and freeze anything positioned by script
+   (the custom cursor) or by hover. The cursor layers opt out entirely. */
+.page-reveal > *:not(.e-cursor):not(.e-cursor__ring) {
+  animation: page-in 0.7s var(--ease-out) backwards;
 }
 
 @keyframes page-in {
@@ -362,66 +366,118 @@ h3,
    5. CUSTOM CURSOR — electric dot with trailing glow
    -------------------------------------------------------------------------- */
 
+/* Two independent layers, each positioned by JS on the outer element and
+   scaled by CSS on the inner one — keeping transform ownership separate
+   avoids the two fighting over the same property. */
 .e-cursor,
-.e-cursor__trail {
+.e-cursor__ring {
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 99998;
+  z-index: 2147483000;
   pointer-events: none;
-  border-radius: 50%;
   opacity: 0;
-  will-change: transform, opacity;
+  transition: opacity 0.28s var(--ease-out);
+  will-change: transform;
 }
 
-.e-cursor {
-  width: 7px;
-  height: 7px;
-  margin: -3.5px 0 0 -3.5px;
-  background: var(--e-electric);
-  box-shadow: 0 0 10px rgba(0, 240, 255, 0.95), 0 0 22px rgba(0, 240, 255, 0.5);
-  transition: opacity 0.25s var(--ease-out), width 0.25s var(--ease-out),
-    height 0.25s var(--ease-out), margin 0.25s var(--ease-out);
+.e-cursor__dot,
+.e-cursor__ring-inner {
+  display: block;
+  border-radius: 50%;
+  transition: transform 0.26s var(--ease-out), border-color 0.26s var(--ease-out),
+    background 0.26s var(--ease-out), box-shadow 0.26s var(--ease-out);
 }
 
-.e-cursor__trail {
-  width: 34px;
-  height: 34px;
-  margin: -17px 0 0 -17px;
-  border: 1px solid rgba(0, 240, 255, 0.32);
-  background: radial-gradient(circle, rgba(0, 240, 255, 0.1), transparent 68%);
-  transition: opacity 0.3s var(--ease-out), width 0.3s var(--ease-out),
-    height 0.3s var(--ease-out), margin 0.3s var(--ease-out),
-    border-color 0.3s var(--ease-out);
+/* Bright core + coloured halo + a thin dark edge, so the dot keeps contrast
+   on obsidian, on photography and on light surfaces alike. */
+.e-cursor__dot {
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  background: #f2feff;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.38),
+    0 0 8px 1px rgba(var(--e-electric-rgb), 0.95),
+    0 0 20px 3px rgba(var(--e-electric-rgb), 0.55),
+    0 0 42px 6px rgba(var(--e-violet-rgb), 0.3);
 }
 
-.cursor-ready .e-cursor,
-.cursor-ready .e-cursor__trail {
+.e-cursor__ring-inner {
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border: 1.5px solid rgba(var(--e-electric-rgb), 0.5);
+  background: radial-gradient(circle, rgba(var(--e-electric-rgb), 0.1), transparent 70%);
+  box-shadow: 0 0 14px rgba(var(--e-electric-rgb), 0.26),
+    inset 0 0 14px rgba(var(--e-electric-rgb), 0.12);
+}
+
+.cursor-active .e-cursor,
+.cursor-active .e-cursor__ring {
   opacity: 1;
 }
 
-.cursor-ready.cursor-hover .e-cursor {
-  width: 4px;
-  height: 4px;
-  margin: -2px 0 0 -2px;
+/* Interactive hover: dot swells, ring tightens onto it and pulses. */
+.cursor-active.cursor-hover .e-cursor__dot {
+  transform: scale(1.75);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.4),
+    0 0 12px 2px rgba(var(--e-electric-rgb), 1),
+    0 0 30px 6px rgba(var(--e-violet-rgb), 0.5);
 }
 
-.cursor-ready.cursor-hover .e-cursor__trail {
-  width: 58px;
-  height: 58px;
-  margin: -29px 0 0 -29px;
-  border-color: rgba(168, 85, 247, 0.55);
+.cursor-active.cursor-hover .e-cursor__ring-inner {
+  border-color: rgba(var(--e-violet-rgb), 0.85);
+  background: radial-gradient(circle, rgba(var(--e-violet-rgb), 0.14), transparent 68%);
+  animation: cursor-pulse 1.15s var(--ease-electric) infinite;
 }
 
-/* Only hide the native cursor on precise pointers that got the custom one */
+.cursor-active.cursor-press .e-cursor__dot {
+  transform: scale(0.85);
+}
+
+@keyframes cursor-pulse {
+  0% {
+    transform: scale(0.78);
+    box-shadow: 0 0 0 0 rgba(var(--e-violet-rgb), 0.42),
+      inset 0 0 14px rgba(var(--e-electric-rgb), 0.18);
+  }
+  70% {
+    transform: scale(1.12);
+    box-shadow: 0 0 0 12px rgba(var(--e-violet-rgb), 0),
+      inset 0 0 18px rgba(var(--e-electric-rgb), 0.1);
+  }
+  100% {
+    transform: scale(0.78);
+    box-shadow: 0 0 0 0 rgba(var(--e-violet-rgb), 0),
+      inset 0 0 14px rgba(var(--e-electric-rgb), 0.18);
+  }
+}
+
+/* Hide the native cursor only once ours is actually running. */
 @media (hover: hover) and (pointer: fine) {
-  .cursor-ready,
-  .cursor-ready a,
-  .cursor-ready button,
-  .cursor-ready input,
-  .cursor-ready textarea,
-  .cursor-ready label {
-    cursor: none;
+  html.cursor-active,
+  html.cursor-active *,
+  html.cursor-active *::before,
+  html.cursor-active *::after {
+    cursor: none !important;
+  }
+
+  /* Text entry still needs a caret affordance. */
+  html.cursor-active input,
+  html.cursor-active textarea,
+  html.cursor-active select,
+  html.cursor-active [contenteditable="true"] {
+    cursor: auto !important;
+  }
+}
+
+/* Touch and coarse pointers keep the platform cursor/behaviour. */
+@media (pointer: coarse), (hover: none) {
+  .e-cursor,
+  .e-cursor__ring {
+    display: none !important;
   }
 }
 
@@ -762,7 +818,8 @@ h3,
 .hero-orb {
   position: absolute;
   inset: 0;
-  z-index: 0;
+  /* Above the display's panel background, below the floating build cards. */
+  z-index: 1;
   width: 100%;
   height: 100%;
   pointer-events: none;
@@ -988,9 +1045,10 @@ h3,
   100% { background-position: 220% 50%; }
 }
 
+/* Lift is expressed as a custom property so the 3D tilt in section 19 can
+   compose with it instead of being overwritten by a competing transform. */
 .service-card:hover,
 .service-card:focus-visible {
-  transform: translate3d(0, -8px, 0);
   border-color: rgba(var(--cluster-pastel), 0.4);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5),
     0 0 44px rgba(var(--cluster-pastel), 0.2);
@@ -1679,14 +1737,13 @@ h3,
   }
 
   .e-cursor,
-  .e-cursor__trail {
+  .e-cursor__ring {
     display: none;
   }
 
-  .cursor-ready,
-  .cursor-ready a,
-  .cursor-ready button {
-    cursor: auto;
+  html.cursor-active,
+  html.cursor-active * {
+    cursor: auto !important;
   }
 
   .hero__grid-lines::before,
@@ -1713,7 +1770,271 @@ h3,
 }
 
 /* --------------------------------------------------------------------------
-   19. RESPONSIVE REFINEMENT
+   19. SERVICE CARD 3D INTERACTION
+   Tilt, cursor-tracked spotlight, orbiting icon energy, glitch text reveal.
+   -------------------------------------------------------------------------- */
+
+.services-grid {
+  /* Give the whole row a shared vanishing point so neighbouring tilts agree. */
+  perspective: 1200px;
+}
+
+.service-card {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --lift: 0px;
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+  transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translate3d(0, var(--lift), 0);
+  transform-style: preserve-3d;
+  transition: transform var(--duration) var(--ease-out),
+    box-shadow var(--duration) var(--ease-out),
+    border-color var(--duration) var(--ease-out);
+}
+
+/* While the pointer is driving the tilt we want no transition lag. */
+.service-card.is-tilting {
+  transition: box-shadow var(--duration) var(--ease-out),
+    border-color var(--duration) var(--ease-out);
+  will-change: transform;
+}
+
+/* style.css sets `transform: translateY(-6px)` on .service-card:hover, which
+   outranks the base rule above. Restating the composed transform at the same
+   specificity (from a later sheet) keeps the tilt and the lift together. */
+.service-card:hover,
+.service-card:focus-visible,
+.service-card:focus-within {
+  --lift: -8px;
+  transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translate3d(0, var(--lift), 0);
+}
+
+/* Cursor-tracked spotlight */
+.service-card__spot {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--duration) var(--ease-out);
+  background: radial-gradient(
+    circle 260px at var(--mouse-x) var(--mouse-y),
+    rgba(var(--cluster-pastel, var(--e-electric-rgb)), 0.18),
+    rgba(var(--e-violet-rgb), 0.08) 40%,
+    transparent 68%
+  );
+}
+
+.service-card:hover .service-card__spot,
+.service-card:focus-visible .service-card__spot,
+.service-card:focus-within .service-card__spot {
+  opacity: 1;
+}
+
+/* Touch devices get a fixed centred glow instead of a tracked one. */
+@media (pointer: coarse), (hover: none) {
+  .service-card__spot {
+    opacity: 0.55;
+    background: radial-gradient(
+      circle 200px at 50% 0%,
+      rgba(var(--cluster-pastel, var(--e-electric-rgb)), 0.14),
+      transparent 70%
+    );
+  }
+
+  .service-card,
+  .service-card:hover,
+  .service-card:focus-visible,
+  .service-card:focus-within {
+    transform: none;
+  }
+}
+
+/* Icon energy: a rotating arc plus two orbiting luminous dots */
+.service-card__icon-wrap {
+  position: relative;
+}
+
+.service-card__orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3.4rem;
+  height: 3.4rem;
+  margin: -1.7rem 0 0 -1.7rem;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s var(--ease-out);
+}
+
+.service-card:hover .service-card__orbit,
+.service-card:focus-within .service-card__orbit {
+  opacity: 1;
+}
+
+/* The arc itself — a masked conic sweep reads as a travelling current. */
+.service-card__orbit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  padding: 1px;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(var(--e-electric-rgb), 0.9) 40deg,
+    rgba(var(--e-violet-rgb), 0.7) 66deg,
+    transparent 120deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  animation: orbit-spin 2.8s linear infinite;
+}
+
+.service-card__orbit-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3px;
+  height: 3px;
+  margin: -1.5px 0 0 -1.5px;
+  border-radius: 50%;
+  background: var(--e-electric);
+  box-shadow: 0 0 8px 1px rgba(var(--e-electric-rgb), 0.9);
+  animation: orbit-travel 3.6s linear infinite;
+}
+
+.service-card__orbit-dot--2 {
+  background: var(--e-violet);
+  box-shadow: 0 0 8px 1px rgba(var(--e-violet-rgb), 0.9);
+  animation-duration: 4.8s;
+  animation-direction: reverse;
+  animation-delay: -1.2s;
+}
+
+@keyframes orbit-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orbit-travel {
+  from { transform: rotate(0deg) translateX(1.7rem); }
+  to { transform: rotate(360deg) translateX(1.7rem); }
+}
+
+/* Glitch reveal on the description */
+.service-card__text {
+  position: relative;
+}
+
+.service-card__text.is-glitching {
+  color: var(--e-cyan);
+  text-shadow: 0.5px 0 rgba(var(--e-violet-rgb), 0.7), -0.5px 0 rgba(var(--e-electric-rgb), 0.7);
+  animation: glitch-shift 0.14s steps(2, end) infinite;
+}
+
+@keyframes glitch-shift {
+  0% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-0.6px, 0.4px, 0); }
+  100% { transform: translate3d(0.6px, -0.4px, 0); }
+}
+
+/* Keyboard parity: focus gets the same treatment as hover. */
+.service-card:focus-visible {
+  outline: 2px solid var(--e-electric);
+  outline-offset: 3px;
+  border-color: rgba(var(--e-electric-rgb), 0.5);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 0 44px rgba(var(--e-electric-rgb), 0.22);
+}
+
+.service-card:focus-visible::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-card,
+  .service-card:hover,
+  .service-card:focus-visible,
+  .service-card:focus-within {
+    transform: none;
+  }
+
+  .service-card__orbit::before,
+  .service-card__orbit-dot,
+  .service-card__text.is-glitching {
+    animation: none;
+  }
+
+  .service-card__text.is-glitching {
+    color: inherit;
+    text-shadow: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   20. HEADER / LOGO RESPONSIVE LOCKUP
+   Full "Ern Web Studio" on tablet and up, "Ern Studio" on phones,
+   mark only when the bar genuinely runs out of room.
+   -------------------------------------------------------------------------- */
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(0.4rem, 1.5vw, 1rem);
+}
+
+.logo {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.logo__text {
+  white-space: nowrap;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+/* Phones: drop the middle word so the lockup reads "Ern Studio".
+   768px and up keeps the full "Ern Web Studio". */
+@media (max-width: 767px) {
+  .logo {
+    /* Reserve the controls cluster instead of capping with a magic width. */
+    max-width: none;
+    gap: 0.4rem;
+    font-size: clamp(0.82rem, 3.4vw, 1rem);
+  }
+
+  .logo__word-web {
+    display: none;
+  }
+
+  /* style.css hides the accent below 480px; keep "Studio" visible. */
+  .logo__accent {
+    display: inline;
+  }
+
+  .header__end {
+    flex: 0 0 auto;
+  }
+}
+
+/* Below 360px the controls cluster leaves no room for a wordmark. */
+@media (max-width: 359px) {
+  .logo__text {
+    display: none;
+  }
+
+  .logo {
+    flex: 0 0 auto;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   21. RESPONSIVE REFINEMENT
    -------------------------------------------------------------------------- */
 
 @media (max-width: 767px) {
@@ -1723,11 +2044,6 @@ h3,
 
   .hero__title {
     font-size: clamp(2.1rem, 9vw, 3rem);
-  }
-
-  .e-cursor,
-  .e-cursor__trail {
-    display: none;
   }
 }
 

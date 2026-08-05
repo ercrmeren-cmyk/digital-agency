@@ -253,14 +253,24 @@
   }
 
   function init() {
-    var stage = document.getElementById("heroParallaxStage");
-    if (!stage || document.getElementById("heroOrb")) return;
+    // Mount inside the display, not the stage: the display paints an opaque
+    // panel background that would otherwise cover the orb entirely.
+    var host =
+      document.getElementById("heroCanvasDisplay") ||
+      document.getElementById("heroParallaxStage");
+    if (!host || document.getElementById("heroOrb")) return;
 
     var canvas = document.createElement("canvas");
     canvas.id = "heroOrb";
     canvas.className = "hero-orb";
     canvas.setAttribute("aria-hidden", "true");
-    stage.insertBefore(canvas, stage.firstChild);
+
+    var bg = host.querySelector(".hero__canvas-bg");
+    if (bg && bg.parentNode === host) {
+      host.insertBefore(canvas, bg.nextSibling);
+    } else {
+      host.insertBefore(canvas, host.firstChild);
+    }
 
     createOrb(canvas);
   }
