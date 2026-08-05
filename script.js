@@ -190,7 +190,7 @@
 
     primaryNav.querySelectorAll('a[href^="#"]').forEach(function (link) {
       link.addEventListener("click", function () {
-        if (window.matchMedia("(max-width: 959px)").matches) {
+        if (window.matchMedia("(max-width: 1149px)").matches) {
           closeNav();
         }
       });
@@ -201,7 +201,7 @@
     });
 
     window.addEventListener("resize", function () {
-      if (window.innerWidth >= 960) closeNav();
+      if (window.innerWidth >= 1150) closeNav();
     });
 
     if (navBackdrop) {

@@ -1,8 +1,10 @@
 /**
  * Service card interaction layer.
  *
- *  - 3D tilt (max 8deg) driven by pointer position, composed through CSS
+ *  - 3D tilt (max 5deg) driven by pointer position, composed through CSS
  *    custom properties so it stacks with the hover lift instead of fighting it.
+ *    The angle is eased toward its target and faded out near the card border,
+ *    which keeps a tilting surface from sliding out from under the cursor.
  *  - Cursor-tracked spotlight via --mouse-x / --mouse-y.
  *  - Orbiting electric arc + luminous dots around the icon.
  *  - Glitch reveal that scrambles the description and resolves it on hover.
@@ -13,7 +15,11 @@
 (function () {
   "use strict";
 
-  var MAX_TILT = 8;
+  var MAX_TILT = 5;
+  var EDGE_BAND = 0.2; // fraction of the card where the tilt fades to zero
+  var EASE = 0.16; // per-frame approach to the target angle
+  var LEAVE_GRACE = 90; // ms of pointerleave chatter to absorb before resetting
+  var EXIT_PAD = 12; // px beyond the card that still counts as "on the card"
   var GLITCH_CHARS = "!<>-_\\/[]{}—=+*^?#01ABCDEFXYZ";
   var GLITCH_DURATION = 460;
 
@@ -69,6 +75,17 @@
       if (!original) return;
 
       running = true;
+
+      /* Scrambled glyphs are not the width of the real ones, so the paragraph
+         can gain a line mid-reveal, grow the card, push the whole equal-height
+         row down and drop the cursor outside the card — which then restarts
+         the reveal. Pinning the box for the duration keeps the layout still. */
+      var box = textEl.getBoundingClientRect();
+      if (box.height) {
+        textEl.style.height = box.height + "px";
+        textEl.style.overflow = "hidden";
+      }
+
       textEl.classList.add("is-glitching");
 
       var chars = Array.from(original);
@@ -96,7 +113,13 @@
 
         // Re-resolve at the end so a language change mid-run still lands right.
         textEl.textContent = resolveText(textEl, original);
+        release();
+      }
+
+      function release() {
         textEl.classList.remove("is-glitching");
+        textEl.style.height = "";
+        textEl.style.overflow = "";
         running = false;
         rafId = 0;
       }
@@ -110,6 +133,8 @@
       rafId = 0;
       running = false;
       textEl.classList.remove("is-glitching");
+      textEl.style.height = "";
+      textEl.style.overflow = "";
       textEl.textContent = resolveText(textEl, textEl.textContent);
     }
 
@@ -123,17 +148,38 @@
     card.addEventListener("blur", cancel);
   }
 
+  /* A tilting surface moves out from under a stationary cursor near its own
+     border, which fires pointerleave, resets the tilt, fires pointerenter and
+     starts over. Two guards break that loop: the rotation fades out over the
+     outer band of the card, and a leave is only honoured after a short delay
+     so any enter/leave chatter is absorbed instead of animated. */
+  function edgeFalloff(n) {
+    var d = Math.min(n, 1 - n) / EDGE_BAND;
+    if (d >= 1) return 1;
+    return d * d * (3 - 2 * d); // smoothstep
+  }
+
   function bindTilt(card) {
     if (reduced.matches) return;
 
     var rafId = 0;
+    var leaveTimer = 0;
     var px = 0;
     var py = 0;
-    var active = false;
+    var havePointer = false;
+    var engaged = false;
+    var moved = false;
+    var watching = false;
 
-    function apply() {
-      rafId = 0;
-      if (!active) return;
+    var tx = 0, ty = 0, sx = 50, sy = 50;       // targets
+    var cx = 0, cy = 0, csx = 50, csy = 50;     // current (eased)
+
+    function readTarget() {
+      if (!engaged || !havePointer) {
+        tx = 0;
+        ty = 0;
+        return;
+      }
 
       // Measured per frame (never more than once) so scrolling stays accurate
       // without needing a separate scroll listener per card.
@@ -147,18 +193,71 @@
       nx = Math.max(0, Math.min(1, nx));
       ny = Math.max(0, Math.min(1, ny));
 
-      card.style.setProperty("--mouse-x", (nx * 100).toFixed(2) + "%");
-      card.style.setProperty("--mouse-y", (ny * 100).toFixed(2) + "%");
-      card.style.setProperty("--tilt-y", ((nx - 0.5) * 2 * MAX_TILT).toFixed(2) + "deg");
-      card.style.setProperty("--tilt-x", ((0.5 - ny) * 2 * MAX_TILT).toFixed(2) + "deg");
+      sx = nx * 100;
+      sy = ny * 100;
+
+      var falloff = edgeFalloff(nx) * edgeFalloff(ny);
+      ty = (nx - 0.5) * 2 * MAX_TILT * falloff;
+      tx = (0.5 - ny) * 2 * MAX_TILT * falloff;
+    }
+
+    function frame() {
+      rafId = 0;
+      readTarget();
+      moved = false;
+
+      cx += (tx - cx) * EASE;
+      cy += (ty - cy) * EASE;
+      csx += (sx - csx) * EASE;
+      csy += (sy - csy) * EASE;
+
+      card.style.setProperty("--tilt-x", cx.toFixed(3) + "deg");
+      card.style.setProperty("--tilt-y", cy.toFixed(3) + "deg");
+      card.style.setProperty("--mouse-x", csx.toFixed(2) + "%");
+      card.style.setProperty("--mouse-y", csy.toFixed(2) + "%");
+
+      var settled =
+        Math.abs(tx - cx) < 0.01 &&
+        Math.abs(ty - cy) < 0.01 &&
+        Math.abs(sx - csx) < 0.2 &&
+        Math.abs(sy - csy) < 0.2;
+
+      if (!settled || moved) {
+        rafId = window.requestAnimationFrame(frame);
+        return;
+      }
+
+      // Snap the residue away, then park until the pointer moves again.
+      cx = tx; cy = ty; csx = sx; csy = sy;
+      card.style.setProperty("--tilt-x", cx.toFixed(3) + "deg");
+      card.style.setProperty("--tilt-y", cy.toFixed(3) + "deg");
+      card.style.setProperty("--mouse-x", csx.toFixed(2) + "%");
+      card.style.setProperty("--mouse-y", csy.toFixed(2) + "%");
+
+      if (!engaged) card.classList.remove("is-tilting");
+    }
+
+    function kick() {
+      if (!rafId) rafId = window.requestAnimationFrame(frame);
+    }
+
+    function engage() {
+      window.clearTimeout(leaveTimer);
+      leaveTimer = 0;
+      unwatchDoc();
+      engaged = true;
+      card.classList.add("is-tilting");
+      kick();
     }
 
     card.addEventListener(
       "pointerenter",
       function (e) {
         if (e.pointerType === "touch") return;
-        active = true;
-        card.classList.add("is-tilting");
+        px = e.clientX;
+        py = e.clientY;
+        havePointer = true;
+        engage();
       },
       { passive: true }
     );
@@ -166,30 +265,74 @@
     card.addEventListener(
       "pointermove",
       function (e) {
-        if (e.pointerType === "touch" || !active) return;
+        if (e.pointerType === "touch") return;
         px = e.clientX;
         py = e.clientY;
-        if (!rafId) rafId = window.requestAnimationFrame(apply);
+        havePointer = true;
+        moved = true;
+        if (!engaged) engage();
+        else kick();
       },
       { passive: true }
     );
 
-    function reset() {
-      active = false;
-      if (rafId) {
-        window.cancelAnimationFrame(rafId);
-        rafId = 0;
-      }
-      // Drop will-change so the card stops holding a compositor layer.
-      card.classList.remove("is-tilting");
-      card.style.setProperty("--tilt-x", "0deg");
-      card.style.setProperty("--tilt-y", "0deg");
-      card.style.setProperty("--mouse-x", "50%");
-      card.style.setProperty("--mouse-y", "50%");
+    function outside(pad) {
+      var r = card.getBoundingClientRect();
+      return (
+        px < r.left - pad || px > r.right + pad || py < r.top - pad || py > r.bottom + pad
+      );
     }
 
-    card.addEventListener("pointerleave", reset, { passive: true });
-    card.addEventListener("pointercancel", reset, { passive: true });
+    function onDocMove(e) {
+      px = e.clientX;
+      py = e.clientY;
+      if (outside(EXIT_PAD)) release();
+      else kick();
+    }
+
+    function watchDoc() {
+      if (watching) return;
+      watching = true;
+      document.addEventListener("pointermove", onDocMove, { passive: true });
+    }
+
+    function unwatchDoc() {
+      if (!watching) return;
+      watching = false;
+      document.removeEventListener("pointermove", onDocMove);
+    }
+
+    function release() {
+      window.clearTimeout(leaveTimer);
+      leaveTimer = 0;
+      unwatchDoc();
+      engaged = false;
+      sx = 50;
+      sy = 50;
+      kick();
+    }
+
+    /* The lift pulls the card out from under a cursor resting near its edge,
+       which fires pointerleave even though the user never moved. Treating that
+       as an exit made the card bob. Only let go once the pointer is clearly
+       beyond the distance the card itself can travel. */
+    card.addEventListener(
+      "pointerleave",
+      function () {
+        if (outside(EXIT_PAD)) {
+          release();
+          return;
+        }
+        watchDoc();
+        window.clearTimeout(leaveTimer);
+        leaveTimer = window.setTimeout(function () {
+          if (outside(EXIT_PAD)) release();
+        }, LEAVE_GRACE);
+      },
+      { passive: true }
+    );
+
+    card.addEventListener("pointercancel", release, { passive: true });
   }
 
   function init() {

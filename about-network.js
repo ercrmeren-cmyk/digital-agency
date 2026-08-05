@@ -9,7 +9,30 @@
   "use strict";
 
   var TAU = Math.PI * 2;
-  var LOGO_SRC = "pic/logo3.png";
+  var LOGO_SRC = "pic/logo-mark.png";
+
+  /* Neon cyan disappears on a white panel, so each theme gets its own ink.
+     Light mode leans on a deeper indigo at a higher alpha to stay readable. */
+  var PALETTES = {
+    dark: {
+      link: "0, 240, 255",
+      linkAlpha: 1,
+      lit: "rgba(0, 240, 255, 0.92)",
+      idle: "rgba(140, 210, 235, 0.42)",
+    },
+    light: {
+      link: "46, 92, 190",
+      linkAlpha: 1.5,
+      lit: "rgba(37, 78, 173, 0.95)",
+      idle: "rgba(71, 105, 168, 0.55)",
+    },
+  };
+
+  function currentPalette() {
+    return document.documentElement.getAttribute("data-theme") === "light"
+      ? PALETTES.light
+      : PALETTES.dark;
+  }
 
   function build(canvas, host) {
     var ctx = canvas.getContext("2d", { alpha: true });
@@ -140,6 +163,8 @@
         }
       }
 
+      var palette = currentPalette();
+
       // Links
       var linkDist = focused ? 42 : 88;
       ctx.lineWidth = 0.6;
@@ -149,8 +174,11 @@
           var dy = particles[i].y - particles[j].y;
           var d2 = dx * dx + dy * dy;
           if (d2 > linkDist * linkDist) continue;
-          var a = (1 - Math.sqrt(d2) / linkDist) * (focused ? 0.4 : 0.16);
-          ctx.strokeStyle = "rgba(0, 240, 255, " + a.toFixed(3) + ")";
+          var a =
+            (1 - Math.sqrt(d2) / linkDist) *
+            (focused ? 0.4 : 0.16) *
+            palette.linkAlpha;
+          ctx.strokeStyle = "rgba(" + palette.link + ", " + a.toFixed(3) + ")";
           ctx.beginPath();
           ctx.moveTo(particles[i].x, particles[i].y);
           ctx.lineTo(particles[j].x, particles[j].y);
@@ -164,14 +192,8 @@
         var lit = focused && node.hasTarget;
         ctx.beginPath();
         ctx.arc(node.x, node.y, lit ? 1.5 : 1.1, 0, TAU);
-        ctx.fillStyle = lit ? "rgba(0, 240, 255, 0.92)" : "rgba(140, 210, 235, 0.42)";
+        ctx.fillStyle = lit ? palette.lit : palette.idle;
         ctx.fill();
-      }
-
-      if (focused) {
-        ctx.shadowColor = "rgba(0, 240, 255, 0.6)";
-        ctx.shadowBlur = 12;
-        ctx.shadowBlur = 0;
       }
 
       rafId = window.requestAnimationFrame(frame);
@@ -192,6 +214,20 @@
     resize();
     loadTargets();
     canvas.classList.add("is-live");
+
+    /* A parked canvas would otherwise keep the previous theme's ink until the
+       next scroll, so flip it with one repaint. */
+    if (window.MutationObserver) {
+      new MutationObserver(function () {
+        if (running) return;
+        running = true;
+        frame();
+        running = false;
+      }).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["data-theme"],
+      });
+    }
 
     if (reduced) {
       running = true;

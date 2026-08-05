@@ -521,15 +521,12 @@ html[data-lang="en"] #langTr:hover {
   color: transparent;
 }
 
-@media (min-width: 960px) {
+/* Nav breakpoint (see --nav-breakpoint note): the inline nav needs ~1065px of
+   viewport just to fit logo + links + controls, so the lockup only relaxes
+   once we are safely past that. Below it the drawer keeps the bar roomy. */
+@media (min-width: 1150px) {
   .logo {
     flex: 0 1 auto;
-    overflow: visible;
-  }
-
-  .logo__text {
-    overflow: visible;
-    text-overflow: clip;
   }
 }
 
@@ -601,7 +598,7 @@ html[data-lang="en"] #langTr:hover {
   display: none;
 }
 
-@media (max-width: 959px) {
+@media (max-width: 1149px) {
   .nav-backdrop {
     display: block;
     position: fixed;
@@ -648,7 +645,7 @@ html[data-lang="en"] #langTr:hover {
   }
 }
 
-@media (min-width: 960px) {
+@media (min-width: 1150px) {
   .nav-toggle {
     display: none;
   }
@@ -678,7 +675,7 @@ html[data-lang="en"] #langTr:hover {
   opacity: 1;
 }
 
-@media (min-width: 960px) {
+@media (min-width: 1150px) {
   .nav {
     position: static;
     inset: auto;
@@ -701,7 +698,7 @@ html[data-lang="en"] #langTr:hover {
   padding-top: var(--space-lg);
 }
 
-@media (min-width: 960px) {
+@media (min-width: 1150px) {
   .nav__list {
     flex-direction: row;
     align-items: center;
@@ -747,7 +744,7 @@ html[data-lang="en"] #langTr:hover {
   background: var(--gradient-brand);
 }
 
-@media (min-width: 960px) {
+@media (min-width: 1150px) {
   .nav__link--cta {
     margin-top: 0;
     margin-left: 0.35rem;
@@ -758,13 +755,13 @@ body.nav-open {
   overflow: hidden;
 }
 
-@media (max-width: 959px) {
+@media (max-width: 1149px) {
   body.nav-open {
     overscroll-behavior: none;
   }
 }
 
-@media (min-width: 960px) {
+@media (min-width: 1150px) {
   body.nav-open {
     overflow: auto;
   }
@@ -2660,6 +2657,7 @@ body.nav-open {
   z-index: 0;
   pointer-events: none;
   background-image: url("pic/logo1bc.jpeg");
+  background-image: image-set(url("pic/logo1bc.webp") type("image/webp"), url("pic/logo1bc.jpeg") type("image/jpeg"));
   background-repeat: no-repeat;
   background-position: 76% 38%;
   background-size: min(58vw, 340px) auto;
@@ -4932,17 +4930,6 @@ body.nav-open {
   .nav-toggle {
     width: 40px;
     height: 40px;
-  }
-}
-
-@media (max-width: 340px) {
-  .logo__text {
-    display: none;
-  }
-
-  .logo {
-    max-width: none;
-    flex: 0 0 auto;
   }
 }
 

@@ -91,48 +91,143 @@
   color-scheme: dark;
 }
 
-/* ---- Light variant (opt-in, same electric language) ---- */
+/* ---- Light variant (opt-in) — soft, muted, professional -----------------
+   The dark theme's neon is largely expressed as rgba(var(--e-*-rgb), a), so
+   remapping those three channel tokens here re-tints ~100 rules to pastels in
+   one move. Accent hexes, shadows and glows are softened alongside. Dark mode
+   is untouched — none of these overrides apply outside [data-theme="light"]. */
 [data-theme="light"] {
-  --color-bg: #f4f6fb;
+  /* Pastel remap of the electric constants (was cyan / teal / violet neon) */
+  --e-electric: #5b8def;   /* soft blue */
+  --e-cyan: #6c7aea;       /* muted indigo */
+  --e-violet: #b39ddb;     /* light lavender */
+  --e-electric-rgb: 91, 141, 239;
+  --e-cyan-rgb: 108, 122, 234;
+  --e-violet-rgb: 179, 157, 219;
+
+  --color-bg: #f9fafb;
   --color-bg-elevated: #ffffff;
-  --color-surface: rgba(255, 255, 255, 0.82);
-  --color-text: #0a0a0f;
-  --color-muted: #59617a;
-  --color-border: rgba(10, 10, 15, 0.09);
-  --color-border-strong: rgba(10, 10, 15, 0.16);
-  --border-rgb: 10, 10, 15;
+  --color-surface: rgba(255, 255, 255, 0.9);
+  --color-text: #1e293b;
+  --color-muted: #475569;
+  --color-border: rgba(15, 23, 42, 0.08);
+  --color-border-strong: rgba(15, 23, 42, 0.14);
+  --border-rgb: 15, 23, 42;
   --surface-rgb: 255, 255, 255;
 
-  --accent-rgb: 8, 145, 178;
-  --accent-violet: #0891b2;
-  --accent-fuchsia: #0e7490;
-  --accent-rose: #7c3aed;
-  --accent-indigo: #4f46e5;
-  --accent-deep: #0f172a;
+  --accent-rgb: 91, 141, 239;
+  --accent-violet: #5b8def;
+  --accent-fuchsia: #6c7aea;
+  --accent-rose: #b39ddb;
+  --accent-indigo: #6c7aea;
+  --accent-deep: #1e293b;
 
-  --gradient-brand: linear-gradient(120deg, #0891b2 0%, #0ea5e9 45%, #7c3aed 100%);
+  --gradient-brand: linear-gradient(120deg, #5b8def 0%, #6c7aea 55%, #b39ddb 100%);
   --gradient-cta: linear-gradient(130deg, #0a0a0f 0%, #0d1a2b 48%, #241348 100%);
-  --gradient-soft: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(232, 238, 248, 0.6) 100%);
+  --gradient-soft: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(240, 243, 249, 0.7) 100%);
   --gradient-hero-mesh:
-    radial-gradient(ellipse 70% 55% at 72% 18%, rgba(8, 145, 178, 0.16), transparent 60%),
-    radial-gradient(ellipse 55% 45% at 18% 78%, rgba(124, 58, 237, 0.1), transparent 55%);
+    radial-gradient(ellipse 70% 55% at 72% 18%, rgba(91, 141, 239, 0.1), transparent 60%),
+    radial-gradient(ellipse 55% 45% at 18% 78%, rgba(179, 157, 219, 0.08), transparent 55%);
 
-  --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.07);
-  --shadow-md: 0 14px 44px rgba(15, 23, 42, 0.1);
-  --shadow-lg: 0 28px 72px rgba(15, 23, 42, 0.13);
-  --shadow-card: 0 10px 34px rgba(15, 23, 42, 0.08);
-  --shadow-card-hover: 0 22px 52px rgba(8, 145, 178, 0.16);
+  /* Soft grey elevation instead of coloured glows */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 2px 8px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.07);
+  --shadow-lg: 0 18px 48px rgba(15, 23, 42, 0.1);
+  --shadow-card: 0 4px 16px rgba(15, 23, 42, 0.06);
+  --shadow-card-hover: 0 12px 32px rgba(15, 23, 42, 0.1);
 
-  --glow-sm: 0 0 12px rgba(8, 145, 178, 0.2);
-  --glow-md: 0 0 22px rgba(8, 145, 178, 0.22);
-  --glow-lg: 0 0 34px rgba(8, 145, 178, 0.26);
+  /* Glows dialed down ~60% in spread and opacity */
+  --glow-sm: 0 0 8px rgba(91, 141, 239, 0.1);
+  --glow-md: 0 0 12px rgba(91, 141, 239, 0.12);
+  --glow-lg: 0 0 18px rgba(91, 141, 239, 0.14);
 
-  --glass-bg: rgba(255, 255, 255, 0.7);
-  --glass-border: rgba(10, 10, 15, 0.08);
+  --glass-bg: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(15, 23, 42, 0.07);
 
-  --grid-line: rgba(10, 10, 15, 0.04);
+  --grid-line: rgba(15, 23, 42, 0.03);
 
   color-scheme: light;
+}
+
+/* ---- Light-mode softening for hard-coded neon that bypasses the tokens ---- */
+[data-theme="light"] body::before {
+  background:
+    radial-gradient(ellipse 60% 45% at 15% 0%, rgba(91, 141, 239, 0.05), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 88% 12%, rgba(179, 157, 219, 0.04), transparent 55%);
+}
+
+/* The logo glyph keeps a whisper of lift rather than a neon halo. */
+[data-theme="light"] .logo__glyph {
+  filter: drop-shadow(0 1px 3px rgba(15, 23, 42, 0.14));
+}
+
+[data-theme="light"] .logo:hover .logo__glyph {
+  filter: drop-shadow(0 2px 6px rgba(91, 141, 239, 0.28));
+}
+
+/* Ambient hero streaks and canvas glows must not scream on white. */
+[data-theme="light"] .hero__grid-lines::before,
+[data-theme="light"] .hero__grid-lines::after {
+  opacity: 0.4;
+}
+
+[data-theme="light"] .hero-orb {
+  opacity: 0.7;
+}
+
+/* --- Light-mode exposure ---------------------------------------------------
+   The photography below is deliberately dimmed and desaturated so it recedes
+   behind the obsidian canvas. Reused as-is on white it just looks washed out
+   and grey, so light mode re-exposes it: keep the images quiet, but stop
+   darkening what already sits on a bright surface. */
+[data-theme="light"] .about__photo {
+  opacity: 0.58;
+  filter: grayscale(0.2) brightness(1.02) contrast(1.02);
+}
+
+[data-theme="light"] .about__frame:hover .about__photo,
+[data-theme="light"] .about__frame.is-energized .about__photo {
+  opacity: 0.88;
+  filter: grayscale(0) brightness(1.04) contrast(1.04);
+}
+
+[data-theme="light"] .portfolio-card__img {
+  filter: grayscale(0.22) contrast(1.02) brightness(1);
+}
+
+[data-theme="light"] .portfolio-card:hover .portfolio-card__img {
+  filter: grayscale(0) contrast(1.04) brightness(1.02);
+}
+
+[data-theme="light"] .blog-card__img {
+  filter: grayscale(0.18) brightness(1);
+}
+
+[data-theme="light"] .services-cluster__photo {
+  opacity: 0.13 !important;
+  filter: grayscale(0.65) brightness(1.08) blur(3px) !important;
+}
+
+[data-theme="light"] .hero__bg-layer-img {
+  opacity: 0.14;
+  filter: grayscale(1) brightness(1.18) contrast(0.92);
+}
+
+/* Cluster tag chips carry per-cluster neon fills + light text tuned for the
+   dark canvas; on white they need muted fills and readable dark text. */
+[data-theme="light"] .services-cluster--growth {
+  --cluster-tag-bg: rgba(91, 141, 239, 0.12);
+  --cluster-tag-text: #2f5bb7;
+}
+
+[data-theme="light"] .services-cluster--brand {
+  --cluster-tag-bg: rgba(179, 157, 219, 0.16);
+  --cluster-tag-text: #6d4aa6;
+}
+
+[data-theme="light"] .services-cluster--tech {
+  --cluster-tag-bg: rgba(108, 122, 234, 0.14);
+  --cluster-tag-text: #3f47a8;
 }
 
 /* --------------------------------------------------------------------------
@@ -351,9 +446,9 @@ h3,
 /* Page reveal after preloader */
 /* `backwards` rather than `both` on purpose: a *finished* animation still wins
    over inline styles, so `both` would permanently pin `transform: none` onto
-   every direct child of <body> and freeze anything positioned by script
-   (the custom cursor) or by hover. The cursor layers opt out entirely. */
-.page-reveal > *:not(.e-cursor):not(.e-cursor__ring) {
+   every direct child of <body> and freeze anything positioned by hover or by
+   script. */
+.page-reveal > * {
   animation: page-in 0.7s var(--ease-out) backwards;
 }
 
@@ -363,123 +458,11 @@ h3,
 }
 
 /* --------------------------------------------------------------------------
-   5. CUSTOM CURSOR — electric dot with trailing glow
+   5. CURSOR
+   The site uses the native platform cursor. The custom "electric dot" cursor
+   was removed on request; the pointer-driven card effects (tilt, spotlight,
+   glitch) are independent of it and remain in place.
    -------------------------------------------------------------------------- */
-
-/* Two independent layers, each positioned by JS on the outer element and
-   scaled by CSS on the inner one — keeping transform ownership separate
-   avoids the two fighting over the same property. */
-.e-cursor,
-.e-cursor__ring {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 2147483000;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.28s var(--ease-out);
-  will-change: transform;
-}
-
-.e-cursor__dot,
-.e-cursor__ring-inner {
-  display: block;
-  border-radius: 50%;
-  transition: transform 0.26s var(--ease-out), border-color 0.26s var(--ease-out),
-    background 0.26s var(--ease-out), box-shadow 0.26s var(--ease-out);
-}
-
-/* Bright core + coloured halo + a thin dark edge, so the dot keeps contrast
-   on obsidian, on photography and on light surfaces alike. */
-.e-cursor__dot {
-  width: 8px;
-  height: 8px;
-  margin: -4px 0 0 -4px;
-  background: #f2feff;
-  box-shadow:
-    0 0 0 1px rgba(0, 0, 0, 0.38),
-    0 0 8px 1px rgba(var(--e-electric-rgb), 0.95),
-    0 0 20px 3px rgba(var(--e-electric-rgb), 0.55),
-    0 0 42px 6px rgba(var(--e-violet-rgb), 0.3);
-}
-
-.e-cursor__ring-inner {
-  width: 36px;
-  height: 36px;
-  margin: -18px 0 0 -18px;
-  border: 1.5px solid rgba(var(--e-electric-rgb), 0.5);
-  background: radial-gradient(circle, rgba(var(--e-electric-rgb), 0.1), transparent 70%);
-  box-shadow: 0 0 14px rgba(var(--e-electric-rgb), 0.26),
-    inset 0 0 14px rgba(var(--e-electric-rgb), 0.12);
-}
-
-.cursor-active .e-cursor,
-.cursor-active .e-cursor__ring {
-  opacity: 1;
-}
-
-/* Interactive hover: dot swells, ring tightens onto it and pulses. */
-.cursor-active.cursor-hover .e-cursor__dot {
-  transform: scale(1.75);
-  box-shadow:
-    0 0 0 1px rgba(0, 0, 0, 0.4),
-    0 0 12px 2px rgba(var(--e-electric-rgb), 1),
-    0 0 30px 6px rgba(var(--e-violet-rgb), 0.5);
-}
-
-.cursor-active.cursor-hover .e-cursor__ring-inner {
-  border-color: rgba(var(--e-violet-rgb), 0.85);
-  background: radial-gradient(circle, rgba(var(--e-violet-rgb), 0.14), transparent 68%);
-  animation: cursor-pulse 1.15s var(--ease-electric) infinite;
-}
-
-.cursor-active.cursor-press .e-cursor__dot {
-  transform: scale(0.85);
-}
-
-@keyframes cursor-pulse {
-  0% {
-    transform: scale(0.78);
-    box-shadow: 0 0 0 0 rgba(var(--e-violet-rgb), 0.42),
-      inset 0 0 14px rgba(var(--e-electric-rgb), 0.18);
-  }
-  70% {
-    transform: scale(1.12);
-    box-shadow: 0 0 0 12px rgba(var(--e-violet-rgb), 0),
-      inset 0 0 18px rgba(var(--e-electric-rgb), 0.1);
-  }
-  100% {
-    transform: scale(0.78);
-    box-shadow: 0 0 0 0 rgba(var(--e-violet-rgb), 0),
-      inset 0 0 14px rgba(var(--e-electric-rgb), 0.18);
-  }
-}
-
-/* Hide the native cursor only once ours is actually running. */
-@media (hover: hover) and (pointer: fine) {
-  html.cursor-active,
-  html.cursor-active *,
-  html.cursor-active *::before,
-  html.cursor-active *::after {
-    cursor: none !important;
-  }
-
-  /* Text entry still needs a caret affordance. */
-  html.cursor-active input,
-  html.cursor-active textarea,
-  html.cursor-active select,
-  html.cursor-active [contenteditable="true"] {
-    cursor: auto !important;
-  }
-}
-
-/* Touch and coarse pointers keep the platform cursor/behaviour. */
-@media (pointer: coarse), (hover: none) {
-  .e-cursor,
-  .e-cursor__ring {
-    display: none !important;
-  }
-}
 
 /* --------------------------------------------------------------------------
    6. HEADER — glassmorphism + electric current nav
@@ -1034,7 +1017,11 @@ h3,
   z-index: 3;
 }
 
+/* `.is-tilting` mirrors every :hover state below. The pointer can slip off a
+   lifted card for a frame or two; service-fx.js holds that class through the
+   slip so the glow does not strobe. */
 .service-card:hover::before,
+.service-card.is-tilting::before,
 .service-card:focus-visible::before {
   opacity: 1;
   animation: border-trace 2.6s linear infinite;
@@ -1048,6 +1035,7 @@ h3,
 /* Lift is expressed as a custom property so the 3D tilt in section 19 can
    compose with it instead of being overwritten by a competing transform. */
 .service-card:hover,
+.service-card.is-tilting,
 .service-card:focus-visible {
   border-color: rgba(var(--cluster-pastel), 0.4);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5),
@@ -1068,7 +1056,8 @@ h3,
     transform var(--duration) var(--ease-out);
 }
 
-.service-card:hover .service-card__icon {
+.service-card:hover .service-card__icon,
+.service-card.is-tilting .service-card__icon {
   box-shadow: 0 0 22px rgba(var(--cluster-pastel), 0.5),
     inset 0 0 14px rgba(var(--cluster-pastel), 0.14);
   transform: translateY(-2px) scale(1.05);
@@ -1209,13 +1198,51 @@ h3,
   100% { transform: translateY(460%); opacity: 0; }
 }
 
-.portfolio-card__live {
-  background: rgba(var(--e-electric-rgb), 0.14);
-  border: 1px solid rgba(var(--e-electric-rgb), 0.45);
-  color: var(--e-electric);
+/* The label sits on top of a photograph, so it carries its own contrast rather
+   than borrowing it from the image. style.css fills the pill with a solid
+   accent in dark mode; combined with an electric text colour the words became
+   invisible, so both themes get the same legible dark-glass treatment. */
+.portfolio-card__live,
+[data-theme="dark"] .portfolio-card__live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(6, 10, 20, 0.82);
+  border: 1px solid rgba(var(--e-electric-rgb), 0.55);
+  color: #f4fbff;
   border-radius: var(--radius-pill);
-  backdrop-filter: blur(8px);
-  box-shadow: var(--glow-sm);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35),
+    0 0 16px rgba(var(--e-electric-rgb), 0.3);
+}
+
+/* A breathing dot reads as "this one is online right now". */
+.portfolio-card__live::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--e-electric);
+  box-shadow: 0 0 8px 1px rgba(var(--e-electric-rgb), 0.9);
+  animation: live-pulse 2s var(--ease-electric) infinite;
+}
+
+@keyframes live-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-card__live::before {
+    animation: none;
+  }
 }
 
 .portfolio-card__overlay {
@@ -1279,29 +1306,49 @@ h3,
   box-shadow: 0 0 16px rgba(var(--e-electric-rgb), 0.5);
 }
 
+/* The marker is only the rail-aligned wrapper — it must stay invisible.
+   (It previously carried a background + border, which painted a hard square
+   box behind each round step number.) The electric treatment belongs on the
+   circle itself, .process-timeline__num. */
 .process-timeline__marker {
-  background: var(--color-bg-elevated);
-  border: 1px solid var(--color-border);
-  color: var(--color-muted);
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+
+.process-timeline__num {
   font-family: var(--font-display);
-  transition: box-shadow var(--duration) var(--ease-out),
-    border-color var(--duration) var(--ease-out), color var(--duration) var(--ease-out);
 }
 
-.process-timeline__step.is-active .process-timeline__marker,
-.process-timeline__step.is-complete .process-timeline__marker {
-  border-color: rgba(var(--e-electric-rgb), 0.7);
-  color: var(--e-electric);
-  box-shadow: 0 0 0 4px rgba(var(--e-electric-rgb), 0.1), var(--glow-sm);
+/* Idle steps: a soft ring instead of a flat outline. */
+.process-timeline__step .process-timeline__num {
+  border-color: rgba(var(--border-rgb), 0.28);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
 }
 
-.process-timeline__step.is-active .process-timeline__marker {
-  animation: marker-pulse 2s var(--ease-electric) infinite;
+/* Completed steps read as "done" — filled, calm, no pulse. */
+.process-timeline__step.is-complete .process-timeline__num {
+  box-shadow: 0 0 0 3px rgba(var(--e-electric-rgb), 0.12),
+    0 0 14px rgba(var(--e-electric-rgb), 0.28);
+}
+
+/* The current step breathes: the halo expands and fades outward. */
+.process-timeline__step.is-active .process-timeline__num {
+  animation: marker-pulse 2.4s var(--ease-electric) infinite;
 }
 
 @keyframes marker-pulse {
-  0%, 100% { box-shadow: 0 0 0 4px rgba(var(--e-electric-rgb), 0.1), var(--glow-sm); }
-  50% { box-shadow: 0 0 0 9px rgba(var(--e-electric-rgb), 0.04), var(--glow-md); }
+  0%,
+  100% {
+    box-shadow: 0 0 0 4px rgba(var(--e-electric-rgb), 0.18),
+      0 0 22px rgba(var(--e-electric-rgb), 0.45),
+      0 0 36px rgba(var(--e-violet-rgb), 0.22);
+  }
+  50% {
+    box-shadow: 0 0 0 11px rgba(var(--e-electric-rgb), 0.05),
+      0 0 30px rgba(var(--e-electric-rgb), 0.6),
+      0 0 48px rgba(var(--e-violet-rgb), 0.32);
+  }
 }
 
 .why-card__icon {
@@ -1736,16 +1783,6 @@ h3,
     display: none;
   }
 
-  .e-cursor,
-  .e-cursor__ring {
-    display: none;
-  }
-
-  html.cursor-active,
-  html.cursor-active * {
-    cursor: auto !important;
-  }
-
   .hero__grid-lines::before,
   .hero__grid-lines::after,
   .header::after,
@@ -1774,39 +1811,81 @@ h3,
    Tilt, cursor-tracked spotlight, orbiting icon energy, glitch text reveal.
    -------------------------------------------------------------------------- */
 
-.services-grid {
-  /* Give the whole row a shared vanishing point so neighbouring tilts agree. */
-  perspective: 1200px;
+/* Registering the lift lets it ease on its own while the pointer drives the
+   rotation frame by frame — otherwise the hover lift snapped the card upward
+   the instant the transform transition was suspended for tilting. */
+@property --lift {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
 }
 
+/* Each card owns its perspective. A shared `perspective` on the grid put the
+   vanishing point at the row's centre, so the outer cards were viewed far
+   off-axis: the same 8deg rotation threw their surface sideways, slid it out
+   from under the cursor and started an enter/leave loop that read as a jump.
+   A per-card perspective makes every card rotate about its own centre. */
 .service-card {
   --tilt-x: 0deg;
   --tilt-y: 0deg;
   --lift: 0px;
   --mouse-x: 50%;
   --mouse-y: 50%;
-  transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translate3d(0, var(--lift), 0);
-  transform-style: preserve-3d;
+  transform: perspective(1100px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y))
+    translate3d(0, var(--lift), 0);
   transition: transform var(--duration) var(--ease-out),
     box-shadow var(--duration) var(--ease-out),
     border-color var(--duration) var(--ease-out);
 }
 
-/* While the pointer is driving the tilt we want no transition lag. */
+/* `.reveal.is-visible { transform: none }` carries two classes, so it outranks
+   the single-class rule above: the moment the pointer left a card, its whole
+   transform was discarded and the card snapped down by the full lift. Matching
+   that specificity keeps the composed transform authoritative at rest. */
+.service-card.is-visible {
+  transform: perspective(1100px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y))
+    translate3d(0, var(--lift), 0);
+}
+
+/* While the pointer drives the tilt the transform must not lag, but the lift
+   still eases through its own registered property. */
 .service-card.is-tilting {
-  transition: box-shadow var(--duration) var(--ease-out),
+  transition: --lift 260ms var(--ease-out),
+    box-shadow var(--duration) var(--ease-out),
     border-color var(--duration) var(--ease-out);
   will-change: transform;
+}
+
+/* The same hold for the hover states declared in style.css. */
+.service-card.is-tilting .service-card__media img {
+  transform: scale(1.05);
+}
+
+.service-card.is-tilting::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.service-card.is-tilting .service-card__shine,
+.service-card.is-tilting .service-card__more,
+.service-card.is-tilting .service-card__arrow {
+  opacity: 1;
+}
+
+.service-card.is-tilting .service-card__arrow {
+  transform: translateX(0);
 }
 
 /* style.css sets `transform: translateY(-6px)` on .service-card:hover, which
    outranks the base rule above. Restating the composed transform at the same
    specificity (from a later sheet) keeps the tilt and the lift together. */
 .service-card:hover,
+.service-card.is-tilting,
 .service-card:focus-visible,
 .service-card:focus-within {
-  --lift: -8px;
-  transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translate3d(0, var(--lift), 0);
+  --lift: -6px;
+  transform: perspective(1100px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y))
+    translate3d(0, var(--lift), 0);
 }
 
 /* Cursor-tracked spotlight */
@@ -1827,6 +1906,7 @@ h3,
 }
 
 .service-card:hover .service-card__spot,
+.service-card.is-tilting .service-card__spot,
 .service-card:focus-visible .service-card__spot,
 .service-card:focus-within .service-card__spot {
   opacity: 1;
@@ -1844,6 +1924,8 @@ h3,
   }
 
   .service-card,
+  .service-card.is-visible,
+  .service-card.is-tilting,
   .service-card:hover,
   .service-card:focus-visible,
   .service-card:focus-within {
@@ -1870,6 +1952,7 @@ h3,
 }
 
 .service-card:hover .service-card__orbit,
+.service-card.is-tilting .service-card__orbit,
 .service-card:focus-within .service-card__orbit {
   opacity: 1;
 }
@@ -1892,7 +1975,9 @@ h3,
   -webkit-mask-composite: xor;
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   mask-composite: exclude;
+  /* Defined but paused: no repaint cost until the card is hovered/focused. */
   animation: orbit-spin 2.8s linear infinite;
+  animation-play-state: paused;
 }
 
 .service-card__orbit-dot {
@@ -1906,6 +1991,7 @@ h3,
   background: var(--e-electric);
   box-shadow: 0 0 8px 1px rgba(var(--e-electric-rgb), 0.9);
   animation: orbit-travel 3.6s linear infinite;
+  animation-play-state: paused;
 }
 
 .service-card__orbit-dot--2 {
@@ -1914,6 +2000,16 @@ h3,
   animation-duration: 4.8s;
   animation-direction: reverse;
   animation-delay: -1.2s;
+}
+
+/* Run the icon energy only while the card is engaged. */
+.service-card:hover .service-card__orbit::before,
+.service-card.is-tilting .service-card__orbit::before,
+.service-card:focus-within .service-card__orbit::before,
+.service-card:hover .service-card__orbit-dot,
+.service-card.is-tilting .service-card__orbit-dot,
+.service-card:focus-within .service-card__orbit-dot {
+  animation-play-state: running;
 }
 
 @keyframes orbit-spin {
@@ -1956,6 +2052,8 @@ h3,
 
 @media (prefers-reduced-motion: reduce) {
   .service-card,
+  .service-card.is-visible,
+  .service-card.is-tilting,
   .service-card:hover,
   .service-card:focus-visible,
   .service-card:focus-within {
@@ -1975,9 +2073,187 @@ h3,
 }
 
 /* --------------------------------------------------------------------------
-   20. HEADER / LOGO RESPONSIVE LOCKUP
-   Full "Ern Web Studio" on tablet and up, "Ern Studio" on phones,
-   mark only when the bar genuinely runs out of room.
+   20. PROBLEM -> SOLUTION
+   The two panels tell a before/after story, so they are deliberately unequal:
+   the pain column stays dim and neutral while the solution column is the only
+   lit surface in the section, with a current running between them.
+   -------------------------------------------------------------------------- */
+
+.problem-grid {
+  position: relative;
+}
+
+.problem__panel {
+  position: relative;
+}
+
+.problem__panel--pain {
+  background: linear-gradient(
+    165deg,
+    rgba(var(--surface-rgb), 0.55) 0%,
+    rgba(var(--surface-rgb), 0.3) 100%
+  );
+}
+
+/* Each pain point becomes its own dim slab rather than a bullet in a list. */
+.problem__list {
+  list-style: none;
+  padding-left: 0;
+  gap: 0.5rem;
+}
+
+.problem__list li {
+  position: relative;
+  padding: 0.72rem 0.95rem 0.72rem 2.4rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: rgba(var(--surface-rgb), 0.42);
+  transition: border-color var(--duration) var(--ease-out),
+    background var(--duration) var(--ease-out),
+    transform var(--duration) var(--ease-out);
+}
+
+.problem__list li::before {
+  content: "";
+  position: absolute;
+  left: 1rem;
+  top: 1.15rem;
+  width: 7px;
+  height: 7px;
+  border-radius: 1px;
+  transform: rotate(45deg);
+  background: rgba(var(--border-rgb), 0.6);
+  transition: background var(--duration) var(--ease-out),
+    box-shadow var(--duration) var(--ease-out);
+}
+
+/* Touching a pain point lights it — the same electricity used for solutions. */
+.problem__list li:hover {
+  border-color: rgba(var(--e-electric-rgb), 0.32);
+  background: rgba(var(--surface-rgb), 0.66);
+  transform: translateX(3px);
+}
+
+.problem__list li:hover::before {
+  background: var(--e-electric);
+  box-shadow: 0 0 10px rgba(var(--e-electric-rgb), 0.7);
+}
+
+.problem__panel--solution {
+  overflow: hidden;
+  border-color: rgba(var(--e-electric-rgb), 0.3);
+  background: radial-gradient(
+      120% 100% at 100% 0%,
+      rgba(var(--e-electric-rgb), 0.09),
+      transparent 62%
+    ),
+    linear-gradient(
+      165deg,
+      rgba(var(--surface-rgb), 0.86) 0%,
+      rgba(var(--surface-rgb), 0.5) 100%
+    );
+  box-shadow: var(--shadow-card), 0 0 38px rgba(var(--e-electric-rgb), 0.08);
+}
+
+/* A current travels along the top edge — the section's only moving light. */
+.problem__panel--solution::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(var(--e-electric-rgb), 0.9) 38%,
+    rgba(var(--e-violet-rgb), 0.9) 62%,
+    transparent 100%
+  );
+  background-size: 220% 100%;
+  animation: problem-current 5s linear infinite;
+}
+
+@keyframes problem-current {
+  from {
+    background-position: -60% 0;
+  }
+  to {
+    background-position: 160% 0;
+  }
+}
+
+.problem__solution-title {
+  font-family: var(--font-display);
+  letter-spacing: var(--tracking-tight);
+}
+
+/* The spark that carries the eye from the problem column to the answer. */
+.problem__flow {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .problem__flow {
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--space-lg);
+    height: 2px;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(
+      90deg,
+      rgba(var(--border-rgb), 0.4),
+      rgba(var(--e-electric-rgb), 0.55)
+    );
+  }
+
+  .problem__flow::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 6px;
+    height: 6px;
+    margin-top: -3px;
+    border-radius: 50%;
+    background: var(--e-electric);
+    box-shadow: 0 0 10px 2px rgba(var(--e-electric-rgb), 0.75);
+    animation: problem-spark 3s var(--ease-electric) infinite;
+  }
+}
+
+@keyframes problem-spark {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  20%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(calc(var(--space-lg) - 6px));
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .problem__panel--solution::before,
+  .problem__flow::after {
+    animation: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   21. HEADER / LOGO RESPONSIVE LOCKUP
+   The full "Ern Web Studio" wordmark is shown at every width. It never
+   collides with the nav because the inline nav only appears at >=1150px,
+   where measurement shows there is genuine room for all three header groups
+   (logo 215 + links 621 + controls 149 + gaps = ~1017px of inner width).
+   Below that the drawer takes over and the bar has space to spare.
    -------------------------------------------------------------------------- */
 
 .header__inner {
@@ -1992,27 +2268,24 @@ h3,
   min-width: 0;
 }
 
+/* Hard guarantee: the wordmark is clipped inside its own box rather than
+   painted over whatever sits next to it. Previously this was
+   `overflow: visible`, which is what let "Ern Web Studio" bleed across the
+   first nav link on narrow desktops. */
 .logo__text {
   white-space: nowrap;
-  overflow: visible;
-  text-overflow: clip;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-/* Phones: drop the middle word so the lockup reads "Ern Studio".
-   768px and up keeps the full "Ern Web Studio". */
-@media (max-width: 767px) {
+/* Drawer range: plenty of room, so restore any word style.css trims away. */
+@media (max-width: 1149px) {
   .logo {
-    /* Reserve the controls cluster instead of capping with a magic width. */
     max-width: none;
-    gap: 0.4rem;
-    font-size: clamp(0.82rem, 3.4vw, 1rem);
+    gap: 0.45rem;
   }
 
-  .logo__word-web {
-    display: none;
-  }
-
-  /* style.css hides the accent below 480px; keep "Studio" visible. */
+  .logo__word-web,
   .logo__accent {
     display: inline;
   }
@@ -2022,19 +2295,67 @@ h3,
   }
 }
 
-/* Below 360px the controls cluster leaves no room for a wordmark. */
-@media (max-width: 359px) {
-  .logo__text {
-    display: none;
+@media (max-width: 767px) {
+  .header .logo {
+    gap: 0.4rem;
+    font-size: clamp(0.8rem, 3.2vw, 1rem);
+  }
+}
+
+/* From tablet up the drawer stops being a full-bleed sheet and becomes a
+   right-anchored panel — a full-width list of six links reads as empty on a
+   1100px screen. It keeps the same slide-from-right motion. */
+@media (min-width: 600px) and (max-width: 1149px) {
+  .nav {
+    left: auto;
+    right: 0;
+    width: min(23rem, 78vw);
+    border-left: 1px solid var(--color-border);
+    padding: 1.35rem 1.25rem 2rem;
+    box-shadow: -24px 0 60px rgba(0, 0, 0, 0.45);
   }
 
-  .logo {
-    flex: 0 0 auto;
+  .nav__list {
+    gap: 0.45rem;
+  }
+}
+
+/* Very narrow phones: instead of trimming the name, stack it onto two lines
+   ("Ern" / "Web Studio") so the brand still reads in full beside the
+   hamburger. `nowrap` on the accent keeps it at exactly two lines. */
+@media (max-width: 399px) {
+  .header .logo {
+    font-size: 0.78rem;
+    gap: 0.4rem;
+  }
+
+  .header .logo__text {
+    white-space: normal;
+    line-height: 1.12;
+  }
+
+  .header .logo__accent {
+    display: block;
+    white-space: nowrap;
+  }
+}
+
+/* 320px class devices: buy the second line room by easing the mark and type
+   down a notch rather than dropping a word. */
+@media (max-width: 359px) {
+  .header .logo {
+    font-size: 0.68rem;
+    gap: 0.35rem;
+  }
+
+  .header .logo__glyph {
+    max-height: 28px;
+    height: 1.5em;
   }
 }
 
 /* --------------------------------------------------------------------------
-   21. RESPONSIVE REFINEMENT
+   22. RESPONSIVE REFINEMENT
    -------------------------------------------------------------------------- */
 
 @media (max-width: 767px) {
@@ -2051,4 +2372,46 @@ h3,
   .container {
     max-width: 1240px;
   }
+}
+
+/* <picture> wrappers (WebP + fallback) must not affect layout — display:
+   contents makes the wrapper transparent so the inner <img> behaves exactly
+   as it did before wrapping, preserving every existing image style. */
+picture {
+  display: contents;
+}
+
+/* Off-screen animation gate: premium.js toggles .is-anim-paused on blocks
+   that leave the viewport. Reveal transitions are unaffected (transition,
+   not animation), so content still animates in when scrolled to. */
+.is-anim-paused,
+.is-anim-paused *,
+.is-anim-paused *::before,
+.is-anim-paused *::after {
+  animation-play-state: paused !important;
+}
+
+/* --------------------------------------------------------------------------
+   22. PERFORMANCE — backdrop-filter budget
+   backdrop-filter is one of the most expensive paint operations, and the
+   design had ~30 blurred glass layers. Keep it only on the sticky navbar
+   (header + its mobile menu), where the blur is genuinely needed to read
+   over scrolling content. Everything else falls back to its existing
+   semi-opaque background, which stays legible without the per-frame blur.
+   -------------------------------------------------------------------------- */
+:not(.header):not(.nav):not(.nav-backdrop) {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Cards used translucent fills that leaned on the blur for legibility; make
+   them a touch more opaque now that the blur is gone. */
+.services-cluster,
+.contact__card {
+  background-color: rgba(var(--surface-rgb), 0.9);
+}
+
+[data-theme="dark"] .services-cluster,
+[data-theme="dark"] .contact__card {
+  background-color: rgba(var(--surface-rgb), 0.6);
 }

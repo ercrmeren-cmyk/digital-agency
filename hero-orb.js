@@ -13,6 +13,11 @@
     if (!ctx) return null;
 
     var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Coarse pointer / small screens get a single static frame instead of a
+    // live loop — the concept still reads, at zero ongoing cost.
+    var staticOnly =
+      window.matchMedia("(pointer: coarse)").matches ||
+      window.matchMedia("(max-width: 767px)").matches;
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     var w = 0;
     var h = 0;
@@ -27,11 +32,13 @@
     var targetRotY = 0;
     var lastArc = 0;
 
+    // Particle budget halved from the original (130/200/260) to cut per-frame
+    // projection + mesh cost roughly in half without visibly thinning the orb.
     function pointCount() {
       var area = w * h;
-      if (area < 90000) return 130;
-      if (area < 200000) return 200;
-      return 260;
+      if (area < 90000) return 65;
+      if (area < 200000) return 100;
+      return 130;
     }
 
     /* Fibonacci sphere gives an even distribution without clustering at poles. */
@@ -189,11 +196,14 @@
     function start() {
       if (running) return;
       running = true;
+      // Parallax pointer tracking only matters while the orb is live + visible.
+      window.addEventListener("pointermove", onPointer, { passive: true });
       rafId = window.requestAnimationFrame(frame);
     }
 
     function stop() {
       running = false;
+      window.removeEventListener("pointermove", onPointer);
       if (rafId) window.cancelAnimationFrame(rafId);
       rafId = 0;
     }
@@ -208,8 +218,9 @@
 
     resize();
 
-    if (reduced) {
-      // One static frame still communicates the concept without motion.
+    if (reduced || staticOnly) {
+      // One static frame still communicates the concept without any loop,
+      // pointer listener or repaint cost.
       running = true;
       frame(0);
       running = false;
@@ -224,7 +235,6 @@
     }
 
     window.addEventListener("resize", onResize, { passive: true });
-    window.addEventListener("pointermove", onPointer, { passive: true });
 
     if ("IntersectionObserver" in window) {
       var io = new IntersectionObserver(

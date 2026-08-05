@@ -2,8 +2,10 @@
  * Cursor-following spotlight on dark-themed cards site-wide.
  */
 (function () {
+  // NOTE: .service-card is intentionally omitted — service-fx.js owns the
+  // spotlight + tilt for service cards, so binding it here too would run two
+  // mousemove-driven spotlight systems on the same elements.
   var CARD_SELECTORS = [
-    ".service-card",
     ".portfolio-card",
     ".why-card",
     ".blog-card",
